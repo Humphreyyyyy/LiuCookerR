@@ -262,12 +262,107 @@ html,body,dialog,.tray,.rim{background:var(--paper);color:var(--ink)}
 .checks label:first-child{margin-top:0}
 @media(max-width:780px){.recipe .round:after{content:"";position:absolute;inset:-7px;border-radius:50%}}
 
+/* 灶台、菜谱、小仓库和我的共用同一条导航。 */
+.dockPill{display:none}
+#carousel .dish,nav,.bar{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.dish img{-webkit-user-drag:none}
+#toast{overflow-wrap:anywhere;text-align:center;box-shadow:0 5px 26px #190A071a}
+#toast.actionable{display:flex;gap:15px;align-items:center;pointer-events:auto;padding:0 12px 0 18px;min-height:44px;border-radius:22px}
+#toast button{font-size:14px;color:inherit;min-height:44px;padding:0 6px;font-weight:650;flex:none}
+#toast button:before{content:'';height:15px;border-left:1px solid currentColor;margin-right:4px;opacity:.35}
+dialog #toast{bottom:calc(80px + var(--safe))}
+dialog{transition:transform .24s cubic-bezier(.18,.7,.2,1)}
+dialog.pulling{transition:none}
+@media(max-width:780px){
+ :root{--dock:90px}
+ nav{bottom:calc(12px + var(--safe)*.72);width:min(calc(100% - 36px),424px);height:70px;left:50%;transform:translateX(-50%);border:1px solid var(--hair);border-radius:50px;padding:6px;box-shadow:0 6px 26px -6px #35211922,0 2px 6px #36200D06,inset 0 1px 1px #ffffff65;background:var(--paper);background:color-mix(in srgb,var(--paper) 86%,transparent);-webkit-backdrop-filter:blur(22px) saturate(155%);backdrop-filter:blur(22px) saturate(155%);isolation:isolate}
+ .dark nav{box-shadow:0 8px 25px -4px #0004,inset 0 1px 2px #ffffff12}
+ nav,nav button{touch-action:pan-y}
+ nav button{color:var(--sub);gap:2px;font-size:11px;transition:color .2s,scale .16s}
+ nav button svg{height:23px;width:23px}
+ nav button.active svg{stroke-width:1.95}
+ .dockPill{display:block;position:absolute;pointer-events:none;left:6px;top:6px;bottom:6px;width:calc((100% - 12px) / 4);border-radius:40px;background:var(--soft);transform:translate3d(var(--dragX,var(--tabX)),0,0);transition:transform .38s cubic-bezier(.23,.92,.28,1.12),background-color .18s}
+ nav.dragging .dockPill{transition:none}
+ nav.dragging button.active{color:var(--sub)}
+ nav.dragging button.near{color:var(--accent);scale:1.04}
+ #home{padding-bottom:16px}
+ #toast{bottom:calc(var(--dock) + var(--safe) + 5px)}
+}
+@media(max-width:580px){
+ .bar{touch-action:none;position:relative;padding-top:22px;padding-bottom:14px}
+ .bar:before{position:absolute;top:8px;left:calc(50% - 17px);content:'';height:4px;width:34px;border-radius:9px;background:var(--sub);opacity:.26}
+}
+@media(max-width:780px) and (max-height:685px){
+ :root{--dock:73px}
+ nav{height:60px;bottom:calc(7px + var(--safe)*.72);padding-block:4px}
+ nav button{gap:1px}
+ nav button svg{width:21px;height:21px}
+ .dockPill{top:4px;bottom:4px}
+ #home{padding-bottom:13px}
+}
+@media(prefers-reduced-transparency:reduce){nav{background:var(--paper);backdrop-filter:none}}
+.catalogTitle,.recipeOps,.archiveJump,.comboRow,.draftNotice,.pairCriteria,.matLines>div{display:flex;align-items:center;gap:12px}
+.catalogTitle{gap:22px}
+.archiveJump{color:var(--sub);font-size:14px;justify-content:flex-start;gap:6px;min-height:38px}
+.archiveJump[aria-pressed=true]{color:var(--accent)}
+.archiveJump svg,.recipeOps svg,.prepNote svg{width:17px;height:17px}
+.recipeOps,.draftNotice,.pairCriteria,.matLines>div{justify-content:space-between}
+.recipeOps{margin:24px 0 0;padding:10px 0;border-block:1px solid var(--hair)}
+.recipeOps .text,.draftNotice .text,.pairCriteria .text,#suggestItems{font-size:14px;gap:5px;min-height:36px}
+.recipeOps button:last-child{color:var(--sub)}
+.retiredNote{margin-top:22px}
+.recipe:has([data-toggle][hidden]) strong,.recipe:has([data-toggle][hidden]) small{max-width:100%;margin-right:0}
+.comboRow{border-bottom:1px solid var(--hair)}
+.comboRow:last-child{border:0}
+.comboRow .pickLine{border:0;min-width:0}
+.comboRow .round{width:35px;height:35px}
+.comboRow svg{width:17px}
+.stack details .comboOption{display:flex;align-items:center;gap:14px;font-weight:500;margin:0;padding:10px 0;cursor:pointer}
+.comboOption span{overflow-wrap:anywhere}
+.comboOption .plate{width:46px;font-size:9px}
+.comboOption input[type=checkbox],.checks input[type=checkbox]{width:20px;height:20px;flex:none;margin:0;accent-color:var(--accent)}
+.pairCriteria{font-size:14px;color:var(--sub);margin-top:10px}
+.pairCriteria button{flex:none}
+.made .choices{margin-top:8px}
+.made .tag{gap:5px}
+.made button:not(.on) svg{display:none}
+.lostDish{padding:15px 0;border-block-end:1px solid var(--hair);overflow-wrap:anywhere}
+.lostDish small{padding-left:10px;font-size:12px}
+.lostDish p{margin-top:6px;font-size:14px}
+.draftNotice{border-bottom:1px solid var(--hair);padding-bottom:7px}
+.draftNotice small{font-size:13px}
+#qtyRows label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:center;gap:14px;margin-top:8px;font-size:15px;overflow-wrap:anywhere;font-weight:450}
+#qtyRows input{font-size:16px;width:100%;min-width:0;margin:0;padding:7px 12px}
+#qtyRows small{font-size:13px}
+#suggestItems{align-self:flex-start;text-align:left;margin-top:-13px;overflow-wrap:anywhere}
+.matLines{margin:0 0 12px}
+.matLines>div{padding:8px 0;border-bottom:1px solid var(--hair);font-size:15px;overflow-wrap:anywhere}
+.matLines span:last-child{color:var(--sub);text-align:right;max-width:65%}
+.checks label{overflow-wrap:anywhere}
+.checks label small{margin-left:auto;max-width:60%;font-size:14px;text-align:right}
+.checks input:checked ~ small{opacity:.66}
+.prepNote{margin-top:22px}
+.prepNote button{color:var(--accent);font-size:17px;font-weight:600;gap:5px;min-height:36px;text-align:left;overflow-wrap:anywhere}
+.prepNote small{display:block;margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:780px){.catalogTitle{width:100%;justify-content:space-between}}
+@media(max-width:360px){.pairCriteria{font-size:13px}.tag{padding-inline:12px}}
+
+
+#pane #toast.actionable{position:static;order:0;left:auto;transform:none;flex:none;width:100%;max-width:none;border-radius:0;justify-content:center;min-height:44px;background:var(--tint);color:var(--accent);box-shadow:none}
+.checks label small{white-space:pre-line}
+.reference a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+#pointInfo{padding-bottom:12px}
+#pointInfo .pickLine{border:0;padding-bottom:0;min-height:40px}
+#pointInfo>div{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#pointInfo small,#pointInfo .text{font-size:12px}
+#pointInfo button.text{min-height:38px;flex:none}
+
 </style>
 </head>
 <body>
 <header><div class="frame head"><button class="wordmark" onclick="go(0)" aria-label="刘大厨R，回到灶台"><img data-brand alt=""><span>刘大厨<b>R</b></span></button><nav aria-label="主导航"></nav><div id="tools"></div></div></header>
 <main></main><button hidden id="temp" onclick="backups()">临时模式 · 离开前点此备份</button>
-<dialog><div id="pane"></div></dialog>
+<dialog aria-labelledby="panelTitle"><div id="pane"></div></dialog>
 <div id="toast" role="status" hidden></div>
 <input hidden type="file" accept="application/json,.json" id="restore">
 <script>
@@ -328,7 +423,7 @@ const key='liuR.03',uid=()=>Date.now().toString(36)+Math.random().toString(36).s
 const dateString=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
 const dayText=date=>date===dateString()?'今天':date.replaceAll('-','.')
 const slots=['早餐','午餐','晚餐','夜宵']
-// 每套主题用小笼雀定稿编号作唯一标识，图标和界面共用这一项。
+// 每套主题用小龙雀定稿编号作唯一标识，图标和界面共用这一项。
 const themes=[{"id":"01","name":"酱肉红","src":"./icons/01.png","background":"#7A3429","body":"#FFF4DC","beak":"#FFBD33","dark":false,"paper":"#FFFDFA","ink":"#31221E","sub":"#786660","soft":"#F6E8E1","tint":"#F8F2EE","hair":"#EEE4DC"},{"id":"02","name":"黑茶棕","src":"./icons/02.png","background":"#29211B","body":"#F6EFE2","beak":"#F2A31E","dark":true,"paper":null,"ink":"#F6EFE2","sub":"#C8B8A8","soft":"#504134","tint":"#392E26","hair":"#493B30"},{"id":"03","name":"米白反色","src":"./icons/03.png","background":"#F3EDDE","body":"#2B2521","beak":"#F3A315","dark":false,"paper":null,"ink":"#2B2521","sub":"#6B6053","soft":"#DFD3BA","tint":"#EAE2CF","hair":"#DCD2BA"},{"id":"04","name":"桂花糖","src":"./icons/04.png","background":"#98461E","body":"#FFF4DE","beak":"#FFD054","dark":false,"paper":"#FFFCF6","ink":"#382316","sub":"#796450","soft":"#F8E8D3","tint":"#F9F1E6","hair":"#EEE2D2"},{"id":"A","name":"黑漆蟹金","src":"./icons/A.png","background":"#1C1716","body":"#E7B969","beak":"#DC4427","dark":true,"paper":null,"ink":"#F5ECDE","sub":"#BFAE9D","soft":"#493622","tint":"#2E2520","hair":"#40332A"},{"id":"B","name":"鲜杨梅冰沙","src":"./icons/B.png","background":"#8F3647","body":"#FAF5EA","beak":"#F4B336","dark":false,"paper":"#FFFCFC","ink":"#352126","sub":"#7F6269","soft":"#F7E4E9","tint":"#FAF0F2","hair":"#F1E2E6"}]
 function resolveTheme(p){
  const oldNames={sauce:'01',tea:'02',osmanthus:'04',gold:'A',berry:'B'}
@@ -346,7 +441,7 @@ function themeStrip(){
 function syncBrand(theme){
  for(const img of document.querySelectorAll('img[data-brand]')){
   if(img.getAttribute('src')!==theme.src)img.src=theme.src
-  img.title='小笼雀 · '+theme.name
+  img.title='小龙雀 · '+theme.name
  }
  for(const el of document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]')){
   if(el.getAttribute('href')!==theme.src)el.href=theme.src
@@ -354,7 +449,7 @@ function syncBrand(theme){
  const download=$('#getBadge')
  if(!download)return
  $('#themeName').textContent=theme.name
- download.href=theme.src;download.download='小笼雀-'+theme.id+'-'+theme.name+'-180.png'
+ download.href=theme.src;download.download='小龙雀-'+theme.id+'-'+theme.name+'-180.png'
  download.title='下载'+theme.name+'图标 · 180 × 180 PNG'
  download.setAttribute('aria-label',download.title)
  document.querySelectorAll('.themeStrip button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.key===theme.id))
@@ -512,8 +607,53 @@ let db={version:4,prefs:cleanPrefs(),dishes:original.map(d=>({...d})),groups,dra
 const D=id=>db.dishes.find(d=>d.id===id),man=(id)=>db.draft.includes(id)
 function notes(id){return db.meals.filter(m=>m.list.some(r=>r.id===id))}
 function latest(id){return notes(id).map(m=>m.list.find(r=>r.id===id)).find(r=>r.note)?.note||''}
-let toastId
-function toast(s){let t=$('#toast');clearTimeout(toastId);if(dlg.open)dlg.append(t);else document.body.append(t);t.hidden=false;t.textContent=s;toastId=setTimeout(()=>t.hidden=true,2100)}
+let toastId,editSerial=0
+const allowsMotion=()=>db.prefs.motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+function hideToast(){
+ clearTimeout(toastId)
+ const t=$('#toast');t.hidden=true;t.replaceChildren();t.classList.remove('actionable')
+}
+function toast(s,action=null,label='撤销'){
+ const t=$('#toast');hideToast()
+ if(dlg.open&&action)pane.insertBefore(t,pane.querySelector('.foot'))
+ else (dlg.open?dlg:document.body).append(t)
+ t.textContent=s
+ if(action){
+  t.classList.add('actionable')
+  const b=document.createElement('button');b.type='button';b.textContent=label
+  b.onclick=()=>{hideToast();action()};t.append(b)
+ }
+ t.hidden=false
+ toastId=setTimeout(hideToast,action?4800:2050)
+}
+// 只在不变更图片引用的操作里保留一步撤销。后续写入会使旧操作失效。
+function saveUndo(before,message,reopen=false){
+ const gen=generation,pending=save(),serial=editSerial,sheet=dlg.open?pane.firstElementChild:null
+ pending.then(ok=>{
+  if(!ok||!kitchenDB||serial!==editSerial||gen!==generation||$('#editor')||(dlg.open?pane.firstElementChild:null)!==sheet)return
+  toast(message,()=>{
+   if(editSerial!==serial||gen!==generation)return toast('资料已有变动，无法撤销')
+   if($('#editor'))return toast('请先完成编辑')
+   db=before;clearDraw()
+   if(dlg.open)closePanel(true)
+   refreshPage()
+   if(reopen)menu()
+   save('已撤销')
+  })
+ })
+}
+function refreshPage(){
+ bar()
+ if(tab===0)home()
+ if(tab===1){
+  if(recipeFilter==='已归档'&&!db.dishes.some(d=>d.archived&&!d.deleted))recipeFilter='全部'
+  const q=$('#recipesQ')?.value||'',sx=$('.filters')?.scrollLeft||0
+  catalog();$('#recipesQ').value=q;if(q)renderShelf()
+  $('.filters').scrollLeft=sx
+ }
+ if(tab===2)pantry()
+ if(tab===3)mine()
+}
 // 同一来源的版本共用一个库。日常编辑只保存小型记录，照片单独存为二进制。
 const kitchenStore='liudachuR.kitchen', pixels=[512,160,1024], clone=v=>JSON.parse(JSON.stringify(v))
 let kitchenDB=null,revision=0,photoSizes=new Map(),volatilePhotos=new Map(),tail=Promise.resolve(),generation=0,confirmed=clone(db)
@@ -535,7 +675,7 @@ function readOne(table,id){
 }
 const keySet=data=>new Set(data.dishes.map(d=>d.cover).filter(Boolean))
 const readPhoto=(id,n)=>kitchenDB?readOne('photos',id+':'+n):volatilePhotos.get(id+':'+n)
-async function commit(next,added){
+async function commit(next,added,point=null){
  const refs=keySet(next),sizes=new Map()
  for(const id of refs){
   const pair=added.get(id),size=pair?pixels.reduce((total,n)=>total+(pair[n]?.size||0),0):photoSizes.get(id)
@@ -564,6 +704,10 @@ async function commit(next,added){
       if(pair[n])images.put(pair[n],id+':'+n)
       else images.delete(id+':'+n)
      }
+     if(point){
+      main.put(point,'undoImport')
+      main.put({stamp:point.stamp,bytes:point.bytes},'undoMeta')
+     }
      main.put({revision:revision+1,value:next,sizes:[...sizes]},'current')
     }catch(e){err=e;tx.abort()}
    }
@@ -572,6 +716,7 @@ async function commit(next,added){
  photoSizes=sizes;revision++;confirmed=next
 }
 function resetKitchen(value){
+ lastCatalog=null;editSerial++;hideToast()
  db=clone(value);recipeFilter='全部';groupIdx=0;basket=[];initView()
 }
 async function recover(e){
@@ -583,10 +728,12 @@ async function recover(e){
    confirmed=parseDB(latest.value);revision=latest.revision;photoSizes=new Map(latest.sizes)
   }catch{}
  }
- resetKitchen(confirmed);go(tab)
+ closePanel(true);resetKitchen(confirmed);go(tab)
  alert(conflict?'另一页已保存新内容。已重新读取，请检查后再试。':'没有保存成功，已保留原来的记录。请检查浏览器的存储空间或导出备份。')
 }
 function save(msg,added=new Map()){
+ editSerial++
+ if($('#toast').classList.contains('actionable'))hideToast()
  const value=clone(db),g=generation
  const action=async()=>{
   if(g!==generation)return false
@@ -726,17 +873,98 @@ window.addEventListener('resize',()=>document.querySelectorAll('img.cover').forE
 const dlg=$('dialog'),main=$('main'),pane=$('#pane')
 let tab=0,mode='清爽',genre='不限',deck=[],pos=0,lastFocus=null,recipeFilter='全部',basket=[],groupIdx=0
 const navNames=['灶台','菜谱','小仓库','我的']
+const nav=$('nav')
+const navIcons=['pan','book','shelf','user']
+let dockSuppress=0
+function initDock(){
+ nav.innerHTML='<i class="dockPill" aria-hidden="true"></i>'+navNames.map((s,i)=>`<button type="button">${I(navIcons[i])}<span>${s}</span></button>`).join('')
+ const tabs=[...nav.querySelectorAll('button')]
+ tabs.forEach((btn,i)=>btn.onclick=e=>{
+  if(e.detail&&performance.now()<dockSuppress)return
+  switchTab(i)
+ })
+ let touch=null
+ const finish=(e,cancel)=>{
+  if(!touch||e.pointerId!==touch.id)return
+  const {drag,k}=touch;touch=null;nav.classList.remove('dragging')
+  nav.style.removeProperty('--dragX')
+  for(const b of tabs)b.classList.remove('near')
+  if(drag){
+   dockSuppress=performance.now()+360
+   if(!cancel)switchTab(k)
+  }
+ }
+ nav.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||!railLayout.matches)return
+  dockSuppress=0
+  const r=nav.getBoundingClientRect()
+  touch={id:e.pointerId,x:e.clientX,y:e.clientY,start:r.left+6,width:(r.width-12)/4,k:tab,drag:false}
+ })
+ nav.addEventListener('pointermove',e=>{
+  if(!touch||touch.id!==e.pointerId)return
+  const dx=e.clientX-touch.x,dy=e.clientY-touch.y
+  if(!touch.drag){
+   if(Math.abs(dy)>Math.abs(dx)+6){touch=null;return}
+   if(Math.abs(dx)<7)return
+   nav.setPointerCapture(e.pointerId);touch.drag=true;nav.classList.add('dragging')
+  }
+  const x=(e.clientX-touch.start)/touch.width
+  touch.k=Math.min(3,Math.max(0,Math.floor(x)))
+  nav.style.setProperty('--dragX',Math.min(3,Math.max(0,x-.5))*100+'%')
+  tabs.forEach((b,i)=>b.classList.toggle('near',i===touch.k))
+ })
+ nav.addEventListener('pointerup',e=>finish(e,false))
+ for(const type of ['pointercancel','lostpointercapture'])nav.addEventListener(type,e=>finish(e,true))
+}
+function switchTab(i){
+ if(i===tab){scrollTo({top:0,behavior:allowsMotion()?'smooth':'instant'});return}
+ go(i)
+ if(allowsMotion())nav.querySelector('.active svg')?.animate?.([{transform:'scale(.9)'},{transform:'scale(1.09)',offset:.55},{transform:'scale(1)'}],{duration:300,easing:'ease-out'})
+}
 function bar(){
- $('nav').innerHTML=navNames.map((s,i)=>`<button class="${tab===i?'active':''}" ${tab===i?'aria-current="page"':''} onclick="go(${i})">${I(['pan','book','shelf','user'][i])}${s}</button>`).join('')
- $('#tools').innerHTML=`<button onclick="${['selectDishes(true)','editDish()','editItem()','setPreferences()'][tab]}">${I(['note','plus','plus','adjust'][tab])}${['补记','新菜谱','新增','设置'][tab]}</button><button class="order" onclick="menu()" aria-label="本餐菜单">${I('tray')}${db.draft.length?'<em>'+db.draft.length+'</em>':''}</button>`
+ if(!nav.childElementCount)initDock()
+ nav.style.setProperty('--tabX',tab*100+'%')
+ nav.querySelectorAll('button').forEach((b,i)=>{
+  b.classList.toggle('active',i===tab)
+  if(tab===i)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')
+ })
+ const tools=$('#tools')
+ if(tools.dataset.tab!==String(tab)){
+  tools.dataset.tab=String(tab)
+  tools.innerHTML=`<button onclick="${['selectDishes(true)','editDish()','editItem()','setPreferences()'][tab]}">${I(['note','plus','plus','adjust'][tab])}${['补记','新菜谱','新增','设置'][tab]}</button><button class="order" onclick="menu()" aria-label="本餐菜单">${I('tray')}</button>`
+ }
+ const order=tools.querySelector('.order'),count=db.draft.length
+ if(order.dataset.count!==String(count)){
+  order.dataset.count=String(count)
+  order.innerHTML=I('tray')+(count?`<em>${count}</em>`:'')
+  order.title=count?'本餐已选 '+count+' 道菜':'本餐菜单'
+  if(count)order.setAttribute('aria-description',order.title)
+  else order.removeAttribute('aria-description')
+ }
 }
+let lastCatalog=null
 function go(i){
- if(dlg.open)closePanel()
- if(i!==tab){basket=[];recipeFilter='全部';if(i===3){monthKey=dateString().slice(0,7);historyQuery='';chosenDate=''}}
+ if(dlg.open&&!closePanel())return
+ if(i!==tab){
+  if(tab===1&&$('#recipesQ'))lastCatalog={q:$('#recipesQ').value,filter:recipeFilter,y:window.scrollY,left:$('.filters').scrollLeft}
+  if(i===3){monthKey=dateString().slice(0,7);historyQuery='';chosenDate=''}
+ }
  tab=i;bar();document.title='刘大厨R · '+navNames[i]
- ;[home,catalog,pantry,mine][i]();scrollTo(0,0)
+ let y=0
+ if(tab===1&&lastCatalog){
+  recipeFilter=lastCatalog.filter
+  if(recipeFilter==='已归档'&&!db.dishes.some(d=>d.archived&&!d.deleted))recipeFilter='全部'
+ }
+ ;[home,catalog,pantry,mine][i]()
+ if(tab===1&&lastCatalog){
+  $('#recipesQ').value=lastCatalog.q
+  if(lastCatalog.q)renderShelf()
+  $('.filters').scrollLeft=lastCatalog.left
+  y=lastCatalog.y
+ }
+ scrollTo(0,y)
 }
-function eligible(d,mode,genre){return (mode==='随意'||d.flav.includes(mode))&&(genre==='不限'||d.cat===genre||genre==='快手菜'&&d.time<=20||genre==='已收藏'&&d.like||genre==='拿手菜'&&d.signature||genre==='很久没做'&&daysSince(d.id)>=14||genre==='一口锅'&&d.pots<=1)}
+function eligible(d,mode,genre){return liveDish(d)&&(mode==='随意'||d.flav.includes(mode))&&(genre==='不限'||d.cat===genre||genre==='快手菜'&&d.time<=20||genre==='已收藏'&&d.like||genre==='拿手菜'&&d.signature||genre==='很久没做'&&daysSince(d.id)>=14||genre==='一口锅'&&d.pots<=1)}
 const pool=d=>eligible(d,mode,genre)
 function rank(d){
  const log=notes(d.id),days=log.length?(Date.parse(dateString())-Date.parse(log[0].date))/86400000:Infinity
@@ -752,7 +980,7 @@ function home(){
  recompute(deck[pos])
  main.innerHTML=`<div id="home"><h1 class="question">今天想吃点<button id="taste" onclick="tastePanel()">${mode==='随意'?'什么':mode+'的'}${I('down')}<svg class="mark" preserveAspectRatio="none" viewBox="0 0 138 10"><path d="M1 7Q58 -3 125 3Q146 6 131 6Q78 3 9 10Q-1 10 1 7"/></svg></button></h1>
  ${genre==='不限'?'':`<button class="constraint" onclick="genre='不限';home()">${genre} ${I('close')}</button>`}
- ${deck.length?`<div id="carousel" role="region" aria-label="横向换菜"></div><div id="caption" aria-live="polite"></div><div id="controls"></div>`:'<div class="empty">还没有合适的菜。<br><button class="text" onclick="mode=\'随意\';genre=\'不限\';home()">看看全部口味</button></div>'}</div>`
+ ${deck.length?`<div id="carousel" role="region" aria-label="横向换菜"></div><div id="caption" aria-live="polite"></div><div id="controls"></div>`:!visibleDishes().length?`<div class="empty">还没有可选的菜<br>${btn('去菜谱看看','openShelf(available[0])','text')}</div>`:'<div class="empty">还没有合适的菜。<br><button class="text" onclick="mode=\'随意\';genre=\'不限\';home()">看看全部口味</button></div>'}</div>`
  if(deck.length){position();updateText();makeSwipe()}
 }
 function position(delta=0){
@@ -770,7 +998,7 @@ function position(delta=0){
   if(!el){
    el=document.createElement('button');el.className='dish'
    el.innerHTML=plate(d,true)+`<span>${esc(d.name)}</span>`
-   el.dataset.at=delta?at+delta:at
+   holdDish(el,id);el.dataset.at=delta?at+delta:at
    rail.append(el);if(delta)el.getBoundingClientRect()
    el.dataset.at=at
   }
@@ -811,14 +1039,53 @@ function makeSwipe(){
 window.addEventListener('keydown',e=>{if(dlg.open||tab!==0)return;if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)})
 
 
-function closePanel(){if(dlg.contains($("#toast")))document.body.append($("#toast"));dlg.close();pane.innerHTML=""}
+function clearSheetDrag(){
+ dlg.classList.remove('pulling')
+ dlg.style.removeProperty('transform')
+}
+function closePanel(force=false){
+ if(!force&&restoring)return false
+ const editor=$('#editor')
+ if(!force&&editor?.processing){toast('正在保存，请稍候');return false}
+ if(!force&&editor?.guard&&!editor.guard())return false
+ if(dlg.contains($('#toast'))){hideToast();document.body.append($('#toast'))}
+ clearSheetDrag();dlg.close();pane.replaceChildren()
+ return true
+}
+dlg.oncancel=e=>{e.preventDefault();closePanel()}
 dlg.onclick=e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel()}}
-dlg.onclose=()=>{if(!dlg.open){let t=$('#toast');if(t)document.body.append(t);pane.replaceChildren()}}
+dlg.onclose=()=>{if(!dlg.open){let t=$('#toast');if(t&&dlg.contains(t))document.body.append(t);pane.replaceChildren()}}
+function enablePull(bar){
+ let touch
+ bar.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||innerWidth>580||e.target.closest('button,a,input'))return
+  touch={id:e.pointerId,y:e.clientY,t:performance.now(),dy:0}
+  bar.setPointerCapture(e.pointerId)
+ }
+ bar.onpointermove=e=>{
+  if(!touch||e.pointerId!==touch.id)return
+  touch.dy=Math.max(0,e.clientY-touch.y)
+  dlg.classList.add('pulling')
+  dlg.style.transform=`translate3d(0,${touch.dy*.88}px,0)`
+ }
+ bar.onlostpointercapture=bar.onpointercancel=()=>{touch=null;clearSheetDrag()}
+ bar.onpointerup=e=>{
+  if(!touch||touch.id!==e.pointerId)return
+  const {dy,t}=touch;touch=null
+  clearSheetDrag()
+  if(dy>Math.min(dlg.offsetHeight*.25,102)||(dy>40&&dy/(performance.now()-t)>.65))closePanel()
+ }
+}
 function panel(title,body,footer='',extra=''){
+ hideToast()
  if(dlg.contains($('#toast')))document.body.append($('#toast'))
- pane.innerHTML=`<div class="bar"><h2>${title}</h2>${extra}<button class="round" aria-label="关闭" onclick="closePanel()">${I('close')}</button></div><div class="inside">${body}</div>${footer?`<div class="foot">${footer}</div>`:''}`
+ const replacing=dlg.open
+ clearSheetDrag()
+ pane.innerHTML=`<div class="bar"><h2 id="panelTitle">${title}</h2>${extra}<button class="round" aria-label="关闭" onclick="closePanel()">${I('close')}</button></div><div class="inside">${body}</div>${footer?`<div class="foot">${footer}</div>`:''}`
+ enablePull(pane.querySelector('.bar'))
  if(!dlg.open)dlg.showModal()
  $('.inside').scrollTop=0
+ if(replacing&&allowsMotion())$('.inside').animate?.([{opacity:.76,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:155,easing:'ease-out'})
 }
 function formPanel(title,content,call,label='保存',before=''){
  panel(title,`<form id="editor" class="stack">${content}</form>`,before+`<button class="primary" form="editor">${label}</button>`)
@@ -852,7 +1119,7 @@ function setTaste(b){
  help.hidden=!!left
  if(left)return
  const reason=n?'符合条件的菜都在本餐了':!db.dishes.some(d=>eligible(d,'随意',cat))?'这类菜还没有收录':'没有符合当前口味的菜'
- const allInMenu=db.dishes.every(d=>man(d.id))
+ const allInMenu=visibleDishes().every(d=>man(d.id))
  help.append(reason)
  const more=(t,c)=>db.dishes.some(d=>eligible(d,t,c)&&!man(d.id))
  if(allInMenu)help.insertAdjacentHTML('beforeend',btn('查看本餐','menu()','text'))
@@ -874,50 +1141,143 @@ function fav(id){
  if(tab===3)mine()
  if(dlg.open&&$('.bar .heart')){$('.bar .heart').classList.toggle('on',d.like);$('.bar .heart').setAttribute('aria-pressed',d.like)}
 }
-function addCenter(){let d=active();if(!d)return;if(man(d.id))return menu();toggle(d.id);menu()}
-function toggle(id){
- db.draft=man(id)?db.draft.filter(i=>i!==id):[...db.draft,id]
- retainChecks();save();bar();if(!tab)updateText()
+function addCenter(){
+ const d=active()
+ if(!d)return
+ if(man(d.id))return menu()
+ toggle(d.id)
+}
+function holdDish(button,id){
+ let press=null,timer
+ function cancel(){clearTimeout(timer);press=null}
+ button.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||button.dataset.at!=='0'||man(id))return
+  press={x:e.clientX,y:e.clientY}
+  timer=setTimeout(()=>{
+   if(!press||!button.isConnected||active()?.id!==id||dlg.open||man(id))return
+   blockUntil=Date.now()+900;toggle(id);press.long=true
+  },490)
+ })
+ button.addEventListener('pointermove',e=>{if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>8)cancel()})
+ button.addEventListener('pointerup',()=>{if(press?.long)blockUntil=Date.now()+330;cancel()})
+ for(const event of ['pointercancel','pointerleave','lostpointercapture'])button.addEventListener(event,cancel)
+ button.oncontextmenu=e=>{if(press||Date.now()<blockUntil)e.preventDefault()}
+}
+function toggle(id,insideMenu=false){
+ const d=D(id)
+ if(!liveDish(d))return
+ const was=man(id),before=clone(db)
+ db.draft=was?db.draft.filter(i=>i!==id):[...db.draft,id]
+ retainChecks();bar()
+ if(tab===0)updateText()
  if(tab===1){
-  const button=document.querySelector(`[data-toggle="${id}"]`)
-  if(button){
-   button.classList.toggle('on',man(id))
-   button.setAttribute('aria-label',(man(id)?'移出':'加入')+D(id).name)
-   button.innerHTML=I(man(id)?'check':'plus')
+  const b=document.querySelector(`[data-toggle="${id}"]`)
+  if(b){
+   b.classList.toggle('on',!was)
+   b.setAttribute('aria-label',(was?'加入':'移出')+d.name)
+   b.innerHTML=I(was?'plus':'check')
   }
  }
+ if(insideMenu)menu()
+ if(!was&&allowsMotion())$('.order svg')?.animate?.([{transform:'translateY(0)'},{transform:'translateY(-3px) rotate(-9deg)',offset:.48},{transform:'translateY(0)'}],{duration:370})
+ saveUndo(before,was?'已移出'+d.name:'已加入本餐 · '+db.draft.length+' 道',insideMenu)
+}
+function addFromDetail(id){
+ if(man(id))return menu()
+ closePanel(true);toggle(id)
+}
+const liveDish=d=>!!d&&!d.archived&&!d.deleted
+const visibleDishes=()=>db.dishes.filter(liveDish)
+function archiveDish(id,archive){
+ const d=D(id)
+ if(!d||d.deleted)return
+ const before=clone(db)
+ if(archive){
+  if(man(id)&&!confirm('归档后会从本餐移出，历史记录保留。继续归档？'))return
+  db.draft=db.draft.filter(x=>x!==id);retainChecks()
+ }
+ d.archived=archive
+ closePanel(true);clearDraw();lastCatalog=null
+ refreshPage()
+ saveUndo(before,archive?'已归档，可在菜谱中恢复':'已恢复菜谱')
+}
+function deleteDish(id){
+ const d=D(id)
+ if(!d?.archived||d.deleted)return
+ const linked=notes(id).length
+ const uses=db.combos.filter(c=>c.ids.includes(id)).length
+ const note=[linked?'过去的 '+linked+' 餐保留菜名和手记。':'',uses?'将从 '+uses+' 个搭配中移除，空搭配会一同删除。':''].join('')
+ if(!confirm('永久删除「'+d.name+'」的做法和专属封面？'+note+'此操作无法撤销。'))return
+ db.combos=db.combos.map(c=>({...c,ids:c.ids.filter(x=>x!==id)})).filter(c=>c.ids.length)
+ db.draft=db.draft.filter(x=>x!==id)
+ if(linked){
+  // 历史仍按原 ID 查找，已删除的食谱不再持有照片或做法。
+  db.dishes[db.dishes.indexOf(d)]={id,name:d.name,deleted:true,archived:true,cat:'其他',items:[],flav:[],mat:'',steps:'',tip:'',time:0,serv:1,pots:0,pic:null}
+ }else db.dishes=db.dishes.filter(x=>x.id!==id)
+ retainChecks();clearDraw();lastCatalog=null
+ closePanel(true);refreshPage()
+ save('已永久删除').then(ok=>{if(ok){removeDraft('dish:'+id);removeDraft('variant:'+id)}})
+}
+function archiveFilter(){
+ const n=db.dishes.filter(d=>d.archived&&!d.deleted).length
+ return n?`<button type="button" class="archiveJump" aria-pressed="${recipeFilter==='已归档'}" onclick="showArchive()">${I('archive')}${recipeFilter==='已归档'?'返回菜谱':'已归档 '+n}</button>`:''
+}
+function showArchive(){
+ recipeFilter=recipeFilter==='已归档'?'全部':'已归档'
+ lastCatalog=null;catalog()
+}
+function dishActions(d){
+ if(d.archived)return `<p class="muted retiredNote">这道菜已归档，恢复后可以重新选用。</p>`
+ return `<div class="recipeOps"><button class="text" onclick="editDish(null,[],'${d.id}')">${I('plus')}另存为新菜谱</button><button class="text" onclick="archiveDish('${d.id}',true)">${I('archive')}归档</button></div>`
+}
+function dishFooter(d){
+ return d.archived?btn('永久删除',`deleteDish('${d.id}')`,'light danger')+btn('恢复菜谱',`archiveDish('${d.id}',false)`):
+ '<button type="button" class="light" id="editCurrent">编辑菜谱</button>'+btn(man(d.id)?'查看本餐':'加入本餐',`addFromDetail('${d.id}')`)
 }
 function searchLabel(id,ph,fn){return `<label class="search">${I('search')}<input id="${id}" type="search" placeholder="${ph}" aria-label="${ph}" oninput="${fn}()"></label>`}
 const available=['全部','收藏','拿手菜','快手菜','一口锅',...categories]
 function catalog(){
- main.innerHTML=`<section class="frame section"><div class="between topline"><h1>我的菜谱</h1>${searchLabel('recipesQ','搜菜名、食材，用空格组合','renderShelf')}</div><div class="filters">${available.map((t,i)=>`<button class="${t===recipeFilter?'on':''}" onclick="exclusive(this);recipeFilter=available[${i}];renderShelf()">${t}</button>`).join('')}</div><div class="catalog"></div></section>`
+ main.innerHTML=`<section class="frame section"><div class="between topline"><div class="catalogTitle"><h1>${recipeFilter==='已归档'?'已归档':'我的菜谱'}</h1>${archiveFilter()}</div>${searchLabel('recipesQ','搜菜名、食材，用空格组合','renderShelf')}</div><div class="filters" ${recipeFilter==='已归档'?'hidden':''}>${available.map((t,i)=>`<button class="${t===recipeFilter?'on':''}" onclick="exclusive(this);recipeFilter=available[${i}];renderShelf()">${t}</button>`).join('')}</div><div class="catalog"></div></section>`
  renderShelf()
 }
-function catalogAll(){recipeFilter='全部';catalog()}
+function catalogAll(){lastCatalog=null;recipeFilter='全部';catalog()}
 function matches(d,q){
  const text=[d.name,d.cat,d.mat,d.tip,d.steps,d.source,...d.items,...d.flav].join(' ').toLowerCase()
  return q.toLowerCase().split(/[\s、,，+＋]+/).filter(Boolean).every(x=>text.includes(x))
 }
 function renderShelf(){
  const q=$('#recipesQ').value
- let list=db.dishes.filter(d=>matches(d,q)&&(recipeFilter==='全部'||recipeFilter==='收藏'&&d.like||recipeFilter==='拿手菜'&&d.signature||recipeFilter==='快手菜'&&d.time<=20||recipeFilter==='一口锅'&&d.pots<=1||d.cat===recipeFilter))
+ const source=recipeFilter==='已归档'?db.dishes.filter(d=>d.archived&&!d.deleted):visibleDishes()
+ let list=source.filter(d=>matches(d,q)&&(recipeFilter==='已归档'||recipeFilter==='全部'||recipeFilter==='收藏'&&d.like||recipeFilter==='拿手菜'&&d.signature||recipeFilter==='快手菜'&&d.time<=20||recipeFilter==='一口锅'&&d.pots<=1||d.cat===recipeFilter))
  $('.catalog').innerHTML=list.map(d=>`<article class="recipe"><button class="open" onclick="detail('${d.id}')">${plate(d)}<strong>${esc(d.name)}</strong><small>${d.time} 分钟 · ${esc(d.flav[0]||d.cat)}</small></button>
- <button data-toggle="${d.id}" class="round ${man(d.id)?'on':''}" onclick="toggle('${d.id}')"  aria-label="${man(d.id)?'移出':'加入'}${esc(d.name)}">${I(man(d.id)?'check':'plus')}</button></article>`).join('')||`<p class="empty">${!q&&recipeFilter==='拿手菜'?'打开一道菜的做法，点星号就能记为拿手菜。':!q&&recipeFilter==='收藏'?'看到喜欢的菜，点爱心就能收藏。':'没有找到菜谱'}${recipeFilter!=='全部'?'<br><button class="text" onclick="catalogAll()">看看全部菜谱</button>':''}</p>`
+ <button data-toggle="${d.id}" ${d.archived?'hidden':''} class="round ${man(d.id)?'on':''}" onclick="toggle('${d.id}')"  aria-label="${man(d.id)?'移出':'加入'}${esc(d.name)}">${I(man(d.id)?'check':'plus')}</button></article>`).join('')||`<p class="empty">${!q&&recipeFilter==='拿手菜'?'打开一道菜的做法，点星号就能记为拿手菜。':!q&&recipeFilter==='收藏'?'看到喜欢的菜，点爱心就能收藏。':'没有找到菜谱'}${recipeFilter!=='全部'?'<br><button class="text" onclick="catalogAll()">看看全部菜谱</button>':''}</p>`
+}
+// 教程地址保留原文，点开时才访问链接。
+function sourceLinks(value){
+ return value.split(/(https?:\/\/[^\s<>"'，。；、！？【】「」（）]+)/gi).map((part,i)=>{
+  if(i%2===1)try{
+   const address=new URL(part)
+   if(['http:','https:'].includes(address.protocol)&&!address.username&&!address.password)
+    return `<a href="${esc(address.href)}" target="_blank" rel="noopener noreferrer">${esc(part)}</a>`
+  }catch{}
+  return esc(part)
+ }).join('')
 }
 function detail(id,back=null){
+ if(!D(id)||D(id).deleted)return toast('原菜谱已删除')
  const offset=back?$('.inside')?.scrollTop||0:0
  const d=D(id),logs=notes(id),last=latest(id),steps=d.steps.split('\n').map(s=>s.trim()).filter(Boolean)
  panel('做法',`<div class="summary">${plate(d,true)}<div><h2>${esc(d.name)}</h2>${meta(d)}</div></div>
- ${last?`<h3>上次的提醒</h3><p class="hint">${esc(last)}</p>`:''}
- ${d.tip&&last!==d.tip?`<p class="hint">${esc(d.tip)}</p>`:''}
- <h3>备料</h3><p>${esc(d.mat||d.items.join('、')||'暂未填写')}</p>
+ ${last?`<h3>${dayText(logs.find(m=>m.list.some(r=>r.id===id&&r.note)).date)} · 下厨手记</h3><p class="hint">${esc(last)}</p>`:''}
+ ${d.tip&&last!==d.tip?`<h3>好吃的关键</h3><p class="hint">${esc(d.tip)}</p>`:''}
+ <h3>备料</h3>${materialLines(d)}
  <h3>做法</h3><div class="steps">${steps.map((s,i)=>`<i>${i+1}</i><p>${esc(s)}</p>`).join('')}</div>${!steps.length?'<small>暂未填写</small>':''}
- ${d.source?`<h3>参考与调整</h3><p>${esc(d.source)}</p>`:''}
- <button class="variant text" onclick="editDish(null,[],'${id}')">${I('plus')}另存为新菜谱</button>
+ ${d.source?`<h3>参考与调整</h3><p class="reference">${sourceLinks(d.source)}</p>`:''}
+ ${dishActions(d)}
  ${logs.length?`<h3>做过 ${logs.length} 次</h3>${logs.map(m=>`<button class="pickLine" onclick="viewMeal('${m.id}')"><span class="grow">${dayText(m.date)} · ${m.slot}<small>${esc(m.list.find(r=>r.id===id).note)}</small></span>${I('next')}</button>`).join('')}`:''}`,
- '<button type="button" class="light" id="editCurrent">编辑菜谱</button>'+btn(man(id)?'查看本餐':'加入本餐',`if(!man('${id}'))toggle('${id}');menu()`),
+ dishFooter(d),
  `<button class="round medal" aria-label="${d.signature?'取消拿手菜':'设为拿手菜'}" title="${d.signature?'取消拿手菜':'设为拿手菜'}" aria-pressed="${!!d.signature}" onclick="toggleSignature('${id}',this)">${I('potstar')}拿手菜</button><button class="round heart ${d.like?'on':''}" aria-label="收藏" aria-pressed="${d.like}" onclick="fav('${id}')">${I('heart')}</button>`)
- $('#editCurrent').onclick=()=>editDish(id,[],null,back)
+ if($('#editCurrent'))$('#editCurrent').onclick=()=>editDish(id,[],null,back)
  if(typeof back==='function'){
   const prev=document.createElement('button')
   prev.className='round backToList';prev.setAttribute('aria-label','返回上一级');prev.innerHTML=I('prev')
@@ -975,6 +1335,7 @@ function attachCoverEditor(d){
   linksVisible(false)
   more.hidden=crop.hidden=true;clear.hidden=!item?.cover&&item?.pic==null&&!item?.remote
   small.innerHTML=plate(item)
+  form.persist?.()
   root.querySelector('.coverNote').textContent=clear.hidden?'也可以先不配图':item?.remote?'GitHub 图片 · 仅保存链接':'这张图可以给多道菜用'
   root.querySelector('.showMore').setAttribute('aria-expanded','false')
  }
@@ -1040,7 +1401,7 @@ function attachCoverEditor(d){
    small.innerHTML=plate(null)
    const mini=document.createElement('canvas');mini.width=mini.height=128;mini.getContext('2d').drawImage(view,0,0,128,128)
    small.replaceChildren(mini)
-   crop.scrollIntoView({block:'nearest'})
+   form.persist?.();crop.scrollIntoView({block:'nearest'})
   }catch{if(root.isConnected)toast('这张照片无法打开，试试 JPG 或 PNG')}
   finally{URL.revokeObjectURL(obj);img.removeAttribute('src');submit.disabled=false;form.processing=false;root.inert=false}
  }
@@ -1091,19 +1452,158 @@ async function packPhoto(getCrop){
  }finally{image.removeAttribute('src');URL.revokeObjectURL(url)}
 }
 
+function materialLines(d){
+ const amounts=new Map(d.amounts||[])
+ const lines=d.items.filter(name=>amounts.has(name)||!d.mat).map(name=>`<div><span>${esc(name)}</span><span>${esc(amounts.get(name))}</span></div>`)
+ if(!lines.length&&!d.mat)return '<small>暂未填写</small>'
+ const rows=amounts.size?`<div class="matLines">${lines.join('')}</div>`:d.mat?'':`<p>${esc(d.items.join('、'))}</p>`
+ return rows+(d.mat?`<p>${esc(d.mat)}</p>`:'')
+}
+function prepAmounts(x){
+ const rows=db.draft.map(D).filter(d=>d.items.includes(x))
+ return rows.map(d=>{
+  const qty=new Map(d.amounts||[]).get(x)
+  return qty?(rows.length>1?d.name+' ':'')+qty:''
+ }).filter(Boolean).join('\n')
+}
+function prepNote(id){
+ const d=D(id),last=latest(id)
+ const note=d.tip||last
+ return `<div class="prepNote"><button type="button" onclick="detail('${id}',prep)">${esc(d.name)}${I('next')}</button>
+ ${d.mat?`<p>${esc(d.mat)}</p>`:''}
+ ${note?`<small>${esc(note)}</small>`:''}${last&&d.tip&&last!==d.tip?`<small>手记 · ${esc(last)}</small>`:''}</div>`
+}
+function materialsBox(d){
+ const known=new Set(db.groups.flatMap(g=>g[1])),missing=d.items.filter(x=>!known.has(x))
+ const groups=missing.length?[...db.groups,['其他',missing]]:db.groups
+ return `<details id="materials"><summary>食材和调料 · <span id="selectedN">${d.items.length}</span></summary><div id="qtyRows"></div>
+ <div id="things">${groups.map(([s,arr])=>`<h4>${esc(s)}</h4><div class="choices">${tags(arr,d.items,'countTag')}</div>`).join('')}</div></details>`
+}
+function countTag(b){
+ const y=b.getBoundingClientRect().top
+ togg(b);$('#editor').redrawItems()
+ $('.inside').scrollTop+=b.getBoundingClientRect().top-y
+}
+function prepareMaterials(form,d){
+ const quantities=new Map(d.amounts||[]),rows=$('#qtyRows')
+ form.amounts=()=>allTags('#things').filter(x=>quantities.get(x)?.trim()).map(x=>[x,quantities.get(x).trim()])
+ const btn=document.createElement('button')
+ btn.type='button';btn.id='suggestItems';btn.className='text';btn.hidden=true
+ const mat=form.elements.mat
+ mat.closest('label').after(btn)
+ let found=[]
+ const pantry=[...new Set(db.groups.flatMap(g=>g[1]))].filter(Boolean).sort((a,b)=>b.length-a.length)
+ function suggest(){
+  let text=mat.value
+  const selected=new Set(allTags('#things'))
+  found=[]
+  for(const name of pantry)if(text.includes(name)){
+   if(!selected.has(name))found.push(name)
+   text=text.replaceAll(name,' ')
+  }
+  btn.hidden=!found.length
+  btn.textContent='补选'+found.slice(0,3).join('、')+(found.length>3?'等 '+found.length+' 项':'')
+ }
+ mat.addEventListener('input',suggest)
+ btn.onclick=()=>{
+  for(const t of form.querySelectorAll('#things .tag'))if(found.includes(t.textContent))t.classList.add('on')
+  const count=found.length;form.redrawItems();toast('已选入 '+count+' 项，可展开食材和调料调整')
+ }
+ form.redrawItems=()=>{
+  const items=allTags('#things')
+  $('#selectedN').textContent=items.length
+  rows.innerHTML=items.length?'<small>用量可留空</small>'+items.map(name=>`<label><span>${esc(name)}</span><input type="text" maxlength="60" value="${esc(quantities.get(name))}" placeholder="半勺、一小把"></label>`).join(''):''
+  rows.querySelectorAll('input').forEach((input,i)=>input.oninput=()=>quantities.set(items[i],input.value))
+  suggest()
+ }
+ form.redrawItems()
+}
+
+// 文字草稿和正式菜谱分开。草稿只引用已有封面，绝不序列化相册原图。
+const draftPrefix='liudachuR.06.edit:'
+function removeDraft(key,expected){
+ try{
+  const k=draftPrefix+key
+  if(expected===undefined||localStorage.getItem(k)===expected)localStorage.removeItem(k)
+ }catch{}
+}
+function clearDrafts(){
+ try{for(const k of Object.keys(localStorage))if(k.startsWith(draftPrefix))localStorage.removeItem(k)}catch{}
+}
+function readDraft(key){
+ try{
+  const v=JSON.parse(localStorage.getItem(draftPrefix+key))
+  if(!v||!Array.isArray(v.flav)||!Array.isArray(v.items)||!Array.isArray(v.amounts)||!categories.includes(v.cat))return
+  const data={cat:v.cat,flav:v.flav.filter(x=>flavors.includes(x)),items:v.items.filter(x=>typeof x==='string')}
+  data.amounts=v.amounts.filter(x=>Array.isArray(x)&&x.length===2&&data.items.includes(x[0])&&typeof x[1]==='string')
+  for(const k of ['name','steps','tip','mat','source'])if(typeof v[k]==='string')data[k]=v[k]
+  for(const k of ['serv','pots','time'])if(typeof v[k]==='string'&&/^\d{0,6}$/.test(v[k]))data[k]=v[k]
+  if(v.picture){
+   const {pic,cover,remote}=v.picture
+   if(cover&&keySet(db).has(cover))Object.assign(data,{cover,pic:null,remote:null})
+   else if(ghImage(remote))Object.assign(data,{remote:ghImage(remote),pic:null,cover:null})
+   else if(pic!=null&&Number.isInteger(pic)&&layouts[pic]||pic===null&&!remote&&!cover)Object.assign(data,{pic,cover:null,remote:null})
+  }
+  return data
+ }catch{}
+}
+function attachDraft(form,key,restored,restart){
+ const notice=document.createElement('div')
+ notice.className='draftNotice';notice.hidden=!restored
+ notice.innerHTML='<small role="status">已继续上次的草稿</small><button type="button" class="text">放弃草稿</button>'
+ form.prepend(notice)
+ notice.lastElementChild.onclick=()=>{
+  if(!confirm('放弃这份未保存的菜谱草稿？'))return
+  removeDraft(key);restart()
+ }
+ function capture(){
+  return JSON.stringify({...Object.fromEntries(new FormData(form)),flav:allTags('#season'),items:allTags('#things'),amounts:form.amounts(),picture:form.crop?null:form.picture})
+ }
+ let last=capture(),written=restored,failed=false
+ form.persist=()=>{
+  if(!form.isConnected)return
+  const raw=capture()
+  if(raw===last&&!failed)return
+  try{
+   localStorage.setItem(draftPrefix+key,raw)
+   failed=false;last=raw;written=true
+   if(!notice.hidden)notice.firstElementChild.textContent='文字草稿已保存'
+  }catch{
+   failed=true;notice.hidden=false;notice.firstElementChild.textContent='草稿保存失败，请勿关闭'
+  }
+ }
+ form.draftValue=()=>{try{return localStorage.getItem(draftPrefix+key)}catch{return null}}
+ form.addEventListener('input',form.persist)
+ form.addEventListener('change',form.persist)
+ form.addEventListener('click',e=>{if(e.target.closest('.tag,#suggestItems'))form.persist()})
+ form.guard=()=>{
+  form.persist()
+  if(failed)return confirm('未能暂存草稿，退出会丢失改动。仍要退出？')
+  if(form.crop&&!confirm('新选的相册照片需要保存菜谱后才会保留。现在退出，下次要重新选图。确定退出？'))return false
+  if(written)setTimeout(()=>{if(!dlg.open)toast('已保留文字草稿')},0)
+  return true
+ }
+}
+
 function editDish(id=null,ingredients=[],fromId=null,back=null){
  const base=D(fromId)
- const d=base?{...base,name:'',like:false,signature:false}:D(id)||{name:'',cat:'荤菜',flav:[],items:ingredients,serv:db.prefs.people,pots:1,time:20,like:false,pic:null}
+ const key=id?'dish:'+id:fromId?'variant:'+fromId:'new'
+ const draft=readDraft(key)
+ const original=base?{...base,name:'',like:false,signature:false,archived:false,deleted:false}:D(id)||{name:'',cat:'荤菜',flav:[],items:ingredients,serv:db.prefs.people,pots:1,time:20,like:false,pic:null}
+ const d={...original,...draft}
+ if(draft&&ingredients.length)d.items=[...new Set([...d.items,...ingredients])]
  formPanel(id?'编辑菜谱':base?'另存为新菜谱':'新菜谱',field('菜名','name',d.name,base?'给「'+esc(base.name)+'」的新做法起个名字':'今天学了什么菜？','required maxlength="32"')+coverField()+
  `<div class="row">${['time','serv','pots'].map((k,i)=>`<label>${['分钟','人份','用锅数'][i]}<input name="${k}" type="number" value="${d[k]}" required min="${i===2?0:1}" max="${i===0?1440:99}"></label>`).join('')}</div>
  <label>分类<select name="cat">${options(categories,d.cat)}</select></label>
  <div class="choices" id="season">${tags(flavors,d.flav,'togg')}</div>
- <details><summary>选食材和调料 · <span id="selectedN">${d.items.length}</span></summary><div id="things">${db.groups.map(([s,arr])=>`<h4>${esc(s)}</h4><div class="choices">${tags(arr,d.items,'countTag')}</div>`).join('')}</div></details>
+ ${materialsBox(d)}
  ${['tip','mat','steps','source'].map((k,i)=>`<label>${['好吃的关键','备料和用量','做法','参考与调整'][i]}<textarea name="${k}" rows="${i===2?4:2}" placeholder="${['下回还要记得的那句话','几根、几把、半锅铲都行','每行一步','视频链接、学到的做法、家里的火候'][i]}">${esc(d[k])}</textarea></label>`).join('')}`,
  async (v,form)=>{
   if(!v.name.trim())return toast('菜名还没填')
   if(form.processing||!await form.applyLink()||!form.isConnected)return
-  const data={...d,...v,...form.picture,name:v.name.trim(),time:+v.time,serv:+v.serv,pots:+v.pots,flav:allTags('#season'),items:allTags('#things'),id:id||uid()}
+  form.persist()
+  const draftValue=form.draftValue()
+  const data={...d,...v,...form.picture,amounts:form.amounts(),name:v.name.trim(),time:+v.time,serv:+v.serv,pots:+v.pots,flav:allTags('#season'),items:allTags('#things'),id:id||uid()}
   const extra=new Map()
   if(form.crop){
    const button=$('[form=editor]')
@@ -1115,9 +1615,10 @@ function editDish(id=null,ingredients=[],fromId=null,back=null){
    finally{form.inert=form.processing=button.disabled=false}
    if(!form.isConnected||!dlg.open)return
   }
-  if(id)Object.assign(d,data);else db.dishes.unshift(data)
-  retainChecks();save('',extra)
-  if(!id){recipeFilter='全部';go(1)}
+  if(id)Object.assign(D(id),data);else db.dishes.unshift(data)
+  retainChecks();clearDraw()
+  save(id?'':'已保存菜谱',extra).then(ok=>{if(ok&&kitchenDB)removeDraft(key,draftValue)})
+  if(!id){closePanel(true);lastCatalog=null;recipeFilter='全部';go(1)}
   else{
    if(tab===1)renderShelf()
    else if(tab===0)home()
@@ -1126,28 +1627,66 @@ function editDish(id=null,ingredients=[],fromId=null,back=null){
   }
  },'保存菜谱')
  attachCoverEditor(d)
- if(base)$('#editor input[name=name]').focus({preventScroll:true})
+ const editor=$('#editor')
+ prepareMaterials(editor,d)
+ attachDraft(editor,key,!!draft,()=>editDish(id,ingredients,fromId,back))
+ if(base&&!draft)$('#editor input[name=name]').focus({preventScroll:true})
 }
 
 function allTags(name){return Array.from(document.querySelectorAll(name+' .on'),e=>e.textContent)}
-function countTag(b){togg(b);$('#selectedN').textContent=allTags('#things').length}
+
 function dishLine(d,handler,sub='',suffix=I('next'),on=false){
  return `<button class="pickLine ${on?'on':''}" onclick="${handler}">${plate(d)}<span class="grow"><strong>${esc(d.name)}</strong><small>${esc(sub||d.time+' 分钟 · '+d.serv+' 人份')}</small></span>${suffix}</button>`
 }
 function menu(){
+ pairWide=false
  const list=db.draft.map(D)
- panel('这一餐',`${list.length?list.map(d=>`<div class="mealRow"><button class="grow" onclick="detail('${d.id}',menu)">${plate(d)}<span><strong>${esc(d.name)}</strong><small>${d.time} 分钟 · 看做法</small></span></button><button class="round" aria-label="移出${esc(d.name)}" onclick="toggle('${d.id}');menu()">${I('minus')}</button></div>`).join(''):'<p class="empty">还没选菜</p>'}
+ panel('这一餐',`${list.length?list.map(d=>`<div class="mealRow"><button class="grow" onclick="detail('${d.id}',menu)">${plate(d)}<span><strong>${esc(d.name)}</strong><small>${d.time} 分钟 · 看做法</small></span></button><button class="round" aria-label="移出${esc(d.name)}" onclick="toggle('${d.id}',true)">${I('minus')}</button></div>`).join(''):'<p class="empty">还没选菜</p>'}
  <div class="smallAction">${btn(I('plus')+'从菜谱选','selectDishes()','text')}${list.length?btn('存为搭配','saveCombo()','text'):''}${btn('帮我搭配','pairing()','text')}</div>
- ${db.combos.length?`<h3>常做的搭配</h3>${db.combos.map((a,i)=>`<button class="pickLine" onclick="withDraft(db.combos[${i}].ids)"><span class="grow">${esc(a.name)}<small>${esc(a.ids.map(id=>D(id).name).join('、'))}</small></span>${I('plus')}</button>`).join('')}`:''}`,
+ ${comboRows()}`,
  list.length?btn('备料清单','prep()','light')+btn('记下这一餐','finishMeal(db.draft,true)'):btn('去灶台挑菜','go(0)'))
 }
-function saveCombo(){
- formPanel('存为搭配',field('名称','name','','比如，下班快手两菜','required maxlength="32"'),v=>{
-  if(!v.name.trim())return toast('请写一个名字')
-  db.combos.unshift({name:v.name.trim(),ids:[...db.draft]});save('已保存搭配');menu()
- },'保存',btn('返回','menu()','light'))
+function comboRows(){
+ if(!db.combos.length)return ''
+ return `<h3>常做的搭配</h3>`+db.combos.map((c,i)=>{
+  const names=c.ids.map(id=>D(id).name+(liveDish(D(id))?'':'（已归档）'))
+  const use=c.ids.some(id=>liveDish(D(id)))
+  return `<div class="comboRow"><button type="button" class="pickLine" onclick="withDraft(db.combos[${i}].ids)" ${use?'':'disabled'}><span class="grow">${esc(c.name)}<small>${esc(names.join('、'))}</small></span>${I('plus')}</button><button type="button" class="round" aria-label="编辑搭配 ${esc(c.name)}" onclick="saveCombo(${i})">${I('nib')}</button></div>`
+ }).join('')
 }
-function withDraft(ids){selectDishes(false,[...new Set([...db.draft,...ids])])}
+function saveCombo(i=-1){
+ const old=db.combos[i]
+ const ids=old?[...old.ids]:[...db.draft]
+ const rows=db.dishes.filter(d=>liveDish(d)||ids.includes(d.id)).map(d=>`<label class="comboOption"><input type="checkbox" value="${d.id}" ${ids.includes(d.id)?'checked':''}>${plate(d)}<span>${esc(d.name)}${d.archived?'（已归档）':''}</span></label>`).join('')
+ formPanel(old?'修改搭配':'存为搭配',field('名称','name',old?.name||'','比如，下班快手两菜','required maxlength="32"')+
+ `<details class="comboPick" ${old?'open':''}><summary>选择菜品 · <span id="comboCount">${ids.length}</span> 道</summary>${rows}</details>`+
+ (old?btn('删除搭配',`deleteCombo(${i})`,'warn'):''),(v,form)=>{
+  const name=v.name.trim()
+  if(!name)return toast('请写一个名字')
+  if(!ids.length)return toast('至少选一道菜')
+  if(db.combos.some((c,n)=>n!==i&&c.name===name))return toast('已经有同名搭配')
+  const before=clone(db)
+  if(old)db.combos[i]={name,ids};else db.combos.unshift({name,ids})
+  menu();saveUndo(before,old?'已修改搭配':'已保存搭配',true)
+ },'保存',btn('返回','menu()','light'))
+ $('.comboPick').onchange=e=>{
+  const id=e.target.value
+  if(e.target.checked)ids.push(id)
+  else if(ids.includes(id))ids.splice(ids.indexOf(id),1)
+  $('#comboCount').textContent=ids.length
+ }
+}
+function deleteCombo(i){
+ if(!db.combos[i])return
+ const before=clone(db);db.combos.splice(i,1)
+ menu();saveUndo(before,'已删除搭配',true)
+}
+function withDraft(ids){
+ const live=ids.filter(id=>liveDish(D(id)))
+ if(!live.length)return toast('这些菜都已归档或删除')
+ selectDishes(false,[...new Set([...db.draft,...live])])
+ if(live.length<ids.length)toast('已略过归档和删除的菜')
+}
 let choice=[],oldMeal=null,isRetro=false,retroDate=''
 function selectDishes(past=false,arr=past?[]:db.draft,old=null,ds=''){
  retroDate=ds
@@ -1157,13 +1696,15 @@ function selectDishes(past=false,arr=past?[]:db.draft,old=null,ds=''){
 }
 function listDishes(){
  const q=$('#match').value
- $('#matches').innerHTML=db.dishes.filter(d=>matches(d,q)).map(d=>dishLine(d,`tick('${d.id}')`,'',`<span class="round">${I(choice.includes(d.id)?'check':'plus')}</span>`,choice.includes(d.id))).join('')||'<p class="empty">没找到这道菜</p>'
+ $('#matches').innerHTML=db.dishes.filter(d=>(liveDish(d)||oldMeal?.list.some(r=>r.id===d.id))&&matches(d,q)).map(d=>dishLine(d,`tick('${d.id}')`,d.deleted?'已删除 · 仅保留记录':d.archived?'已归档':'',`<span class="round">${I(choice.includes(d.id)?'check':'plus')}</span>`,choice.includes(d.id))).join('')||'<p class="empty">没找到这道菜</p>'
  $('#confirm').textContent=choice.length?(isRetro?'下一步':'确定')+' · '+choice.length+' 道':'请选菜';$('#confirm').disabled=!choice.length
 }
 function tick(id){choice=choice.includes(id)?choice.filter(i=>i!==id):[...choice,id];listDishes()}
 function applyChoices(){
  if(isRetro)return finishMeal(choice,false,oldMeal,retroDate)
- db.draft=[...choice];retainChecks();save();bar();if(!tab)updateText();if(tab===1)renderShelf();menu()
+ const before=clone(db)
+ db.draft=[...choice];retainChecks();bar();if(!tab)updateText();if(tab===1)renderShelf();menu()
+ if(JSON.stringify(before.draft)!==JSON.stringify(choice))saveUndo(before,'本餐已更新',true)
 }
 // 增减菜品时，只撤下这一餐已经用不到的备料。
 function ingredientsForMenu(){
@@ -1177,9 +1718,9 @@ function prep(){
  const mats=ingredientsForMenu(),needed=new Set(mats)
  const groups=db.groups.map(([title,items])=>[title,items.filter(x=>needed.delete(x))])
  if(needed.size)groups.push(['其他',[...needed]])
- const rows=groups.map(([title,items])=>items.length?`<h3>${esc(title)}</h3>${items.map(x=>`<label><input type="checkbox" ${db.checked?.includes(x)?'checked':''} onchange="savePrep()"><span>${esc(x)}</span></label>`).join('')}`:'').join('')
+ const rows=groups.map(([title,items])=>items.length?`<h3>${esc(title)}</h3>${items.map(x=>`<label><input type="checkbox" ${db.checked?.includes(x)?'checked':''} onchange="savePrep()" value="${esc(x)}"><span>${esc(x)}</span><small>${esc(prepAmounts(x))}</small></label>`).join('')}`:'').join('')
  panel('备料清单',`<div class="checks">${rows}</div>${rows?'<div class="vline"></div>':''}
- ${db.draft.map(id=>`<h3>${esc(D(id).name)}</h3><p>${esc(D(id).mat||'没有用量备注')}</p>`).join('')}`,btn('返回菜单','menu()'),'<span class="checkTotal" aria-live="polite"></span>')
+ ${db.draft.map(prepNote).join('')}`,btn('返回菜单','menu()'),'<span class="checkTotal" aria-live="polite"></span>')
  showProgress()
 }
 function showProgress(){
@@ -1190,13 +1731,14 @@ function showProgress(){
  label.textContent=done===total?'已备齐':`已备 ${done} / ${total}`
 }
 function savePrep(){
- db.checked=Array.from(document.querySelectorAll('.checks input:checked'),e=>e.nextElementSibling.textContent)
+ db.checked=Array.from(document.querySelectorAll('.checks input:checked'),e=>e.value)
  showProgress();save()
 }
 
-let pairs=[]
+let pairs=[],pairWide=false
+function pairPool(){return visibleDishes().filter(d=>!man(d.id)&&(pairWide||pool(d)))}
 function pairing(n=2,swap=false){
- const pool=db.dishes.filter(d=>!man(d.id))
+ const pool=pairPool()
  const count=Math.min(n,pool.length),old=new Set(swap?pairs.map(d=>d.id):[])
  const candidates=pool.map(d=>({d,score:-Math.log(1-Math.random())/chance(d.id),prev:old.has(d.id)}))
  candidates.sort((a,b)=>Number(a.prev)-Number(b.prev)||a.score-b.score)
@@ -1204,7 +1746,7 @@ function pairing(n=2,swap=false){
  pairs=list.slice(0,count)
  if(count>=2&&pairs.every(d=>d.cat==='荤菜')){
   const side=list.find(d=>['素菜','凉菜','汤羹'].includes(d.cat))
-  if(side)pairs[count-1]=side
+  if(side&&(!old.has(side.id)||old.has(pairs[count-1].id)))pairs[count-1]=side
  }
  if(swap&&count<list.length&&pairs.every(d=>old.has(d.id))){
   const next=list.find(d=>!old.has(d.id))
@@ -1213,10 +1755,14 @@ function pairing(n=2,swap=false){
  renderPairing(n)
 }
 function renderPairing(n){
- const count=pairs.length,list=db.dishes.filter(d=>!man(d.id))
+ const list=pairPool()
+ if(pairs.some(d=>!list.includes(d)))return pairing(n)
+ const count=pairs.length
+ const restricted=mode!=='随意'||genre!=='不限',more=!pairWide&&visibleDishes().some(d=>!man(d.id)&&!pool(d))
+ const summary=pairWide?'全部菜谱':[mode,genre].filter(x=>x!=='随意'&&x!=='不限').join(' · ')
  panel('再挑几道',`<div class="choices">${[1,2,3,4].map(k=>btn(k+' 道',`pairing(${k})`,'tag '+(k===n?'on':''))).join('')}</div>
- ${count&&count<n?`<small>还有 ${count} 道菜可选</small>`:''}
- ${pairs.map(d=>dishLine(d,`detail('${d.id}',()=>renderPairing(${n}))`)).join('')||'<p class="empty">已经选了所有菜</p>'}`,
+ ${restricted?`<div class="pairCriteria">${summary} · 可选 ${list.length} 道 ${btn(pairWide?'跟随灶台':'不限条件',`pairWide=${!pairWide};pairing(${n})`,'text')}</div>`:count&&count<n?`<small>还有 ${count} 道菜可选</small>`:''}
+ ${pairs.map(d=>dishLine(d,`detail('${d.id}',()=>renderPairing(${n}))`)).join('')||`<p class="empty">${more?'当前条件下没有更多菜了':'没有更多菜可选'}</p>`}`,
  (list.length>count?btn('换一组',`pairing(${n},true)`,'light'):'')+(pairs.length?btn('加入本餐','withDraft(pairs.map(d=>d.id))'):btn('返回','menu()')))
 }
 
@@ -1232,7 +1778,7 @@ function renderMatch(){
  $('#trough').innerHTML=basket.length?`<div class="tray">${btn(I('close'),"basket=[];pantry()","round")}<span class="grow">${esc(basket.join('、'))}</span>${btn('可以做什么','openMatch()')}</div>`:''
 }
 function openMatch(){
- const options=db.dishes.map(d=>({d,hits:d.items.filter(s=>basket.includes(s))})).filter(o=>o.hits.length).sort((a,b)=>b.hits.length-a.hits.length)
+ const options=visibleDishes().map(d=>({d,hits:d.items.filter(s=>basket.includes(s))})).filter(o=>o.hits.length).sort((a,b)=>b.hits.length-a.hits.length)
  panel('可以做什么',`<p class="hint">${esc(basket.join('、'))}</p>${options.map(({d,hits})=>dishLine(d,`detail('${d.id}',openMatch)`,'用到'+hits.join('、'))).join('')||'<p class="empty">暂时没有用到这些材料的菜谱</p>'}`,btn('用这些材料建菜谱','editDish(null,[...basket])'))
 }
 function manageItems(){
@@ -1245,51 +1791,72 @@ function editItem(i=groupIdx?6:0,j=-1){
  v=>{let n=v.item.trim(),k=+v.group
  if(!n||n!==old&&db.groups.some(([g,arr])=>arr.includes(n)))return toast('名称为空或已经收录')
  if(old){
-  db.groups[i][1].splice(j,1);for(const d of db.dishes)d.items=d.items.map(x=>x===old?n:x)
+  db.groups[i][1].splice(j,1);for(const d of db.dishes){
+   d.items=d.items.map(x=>x===old?n:x)
+   if(d.amounts)d.amounts=d.amounts.map(([x,a])=>[x===old?n:x,a])
+  }
   basket=basket.map(x=>x===old?n:x)
   db.checked=(db.checked||[]).map(x=>x===old?n:x)
  }
  db.groups[k][1].push(n);groupIdx=+(k>=6);retainChecks();closePanel();save('已保存资料');pantry()})
 }
 function finishMeal(ids,clear,old=null,ds=''){
- const now=new Date().getHours(),def=old?.slot||slots[now<5?3:now<10?0:now<15?1:now<22?2:3],lines=ids.map(id=>old?.list.find(r=>r.id===id)||{id,name:D(id).name,note:''})
+ const now=new Date().getHours(),def=old?.slot||slots[now<5?3:now<10?0:now<15?1:now<22?2:3]
+ const lines=ids.map(id=>old?.list.find(r=>r.id===id)||{id,name:D(id).name,note:''}),actual=new Set(ids)
+ const multiple=clear&&ids.length>1
+ const selection=multiple?`<div class="made"><small>实际做了哪些菜？</small><div class="choices">${lines.map((r,i)=>`<button class="tag on" type="button" aria-pressed="true" data-index="${i}">${I('check')}${esc(r.name)}</button>`).join('')}</div></div>`:`<p class="hint">${esc(lines.map(x=>x.name).join('、'))}</p>`
  formPanel(old?'修改记录':clear?'记下这一餐':'补记一餐',
- `<p class="hint">${esc(lines.map(x=>x.name).join('、'))}</p>
+ `${selection}
  <div class="row date"><label>日期<input type="date" name="date" required max="${dateString()}" value="${old?.date||ds||dateString()}"></label><label>餐别<select name="slot">${options(slots,def)}</select></label></div>
  <label>整餐手记<textarea name="note" rows="2" placeholder="可以留空">${esc(old?.note)}</textarea></label>
  <details ${lines.some(x=>x.note)?'open':''}><summary>给某道菜留句话</summary>${lines.map((r,i)=>field(esc(r.name),'note'+i,r.note,'下次试试……')).join('')}</details>
  ${old?btn('删除这条记录',`removeMeal('${old.id}')`,'warn'):''}`,
  v=>{
-  const meal={id:old?.id||uid(),date:v.date,slot:v.slot,note:v.note.trim(),list:lines.map((x,i)=>({...x,note:v['note'+i].trim()}))}
+  if(!actual.size)return toast('至少选一道做过的菜')
+  const before=clone(db)
+  const meal={id:old?.id||uid(),date:v.date,slot:v.slot,note:v.note.trim(),list:lines.map((x,i)=>({...x,note:v['note'+i].trim()})).filter(x=>actual.has(x.id))}
   if(old)Object.assign(old,meal);else db.meals.unshift(meal)
   db.meals.sort((a,b)=>b.date.localeCompare(a.date)||slots.indexOf(b.slot)-slots.indexOf(a.slot))
   if(clear){db.draft=[];db.checked=[]}
   if(tab===3){monthKey=v.date.slice(0,7);chosenDate=(ds||chosenDate)?v.date:'';historyQuery=''}
-  closePanel();save('已记入下厨历史');deck=[];clearDraw();go(tab)
+  closePanel(true);deck=[];clearDraw();go(tab)
+  saveUndo(before,old?'已更新记录':'已记入下厨历史')
  },'保存记录')
+ const form=$('#editor')
+ const initial=new URLSearchParams(new FormData(form)).toString()
+ form.guard=()=>initial===new URLSearchParams(new FormData(form)).toString()&&ids.length===actual.size||confirm('这餐的改动还没保存，确定退出？')
+ if(multiple)for(const el of form.querySelectorAll('.made .tag'))el.onclick=()=>{
+  const i=+el.dataset.index,id=lines[i].id
+  if(actual.has(id))actual.delete(id);else actual.add(id)
+  el.classList.toggle('on',actual.has(id));el.setAttribute('aria-pressed',String(actual.has(id)))
+  form.elements['note'+i].closest('label').hidden=!actual.has(id)
+  $('[form=editor]').disabled=!actual.size
+ }
 }
 function removeMeal(id){
  if(!window.confirm('确定删除这次下厨记录？'))return
- db.meals=db.meals.filter(m=>m.id!==id);closePanel();save('已删除');go(tab)
+ const before=clone(db)
+ db.meals=db.meals.filter(m=>m.id!==id);closePanel(true);clearDraw();go(tab);saveUndo(before,'已删除记录')
 }
 const M=id=>db.meals.find(m=>m.id===id)
 function viewMeal(id){
  const m=M(id)
- panel(dayText(m.date)+' · '+m.slot,m.list.map(r=>dishLine({...D(r.id),name:r.name},`detail('${r.id}',()=>viewMeal('${id}'))`,r.note)).join('')+(m.note?`<p class="hint">${esc(m.note)}</p>`:''),btn('修改记录',`selectDishes(true,M('${id}').list.map(x=>x.id),M('${id}'))`,'light')+btn('再做一次',`withDraft(M('${id}').list.map(x=>x.id))`))
+ const rows=m.list.map(r=>D(r.id).deleted?`<div class="lostDish"><strong>${esc(r.name)}</strong><small>原菜谱已删除</small>${r.note?`<p>${esc(r.note)}</p>`:''}</div>`:dishLine({...D(r.id),name:r.name},`detail('${r.id}',()=>viewMeal('${id}'))`,r.note)).join('')
+ panel(dayText(m.date)+' · '+m.slot,rows+(m.note?`<p class="hint">${esc(m.note)}</p>`:''),btn('修改记录',`selectDishes(true,M('${id}').list.map(x=>x.id),M('${id}'))`,'light')+(m.list.some(r=>liveDish(D(r.id)))?btn('再做一次',`withDraft(M('${id}').list.map(x=>x.id))`):''))
 }
 let monthKey=dateString().slice(0,7),chosenDate='',historyQuery=''
 function openShelf(filter){
- go(1);recipeFilter=filter;catalog()
+ lastCatalog=null;recipeFilter=filter;go(1)
 }
 function toolsRow(icon,label,subtitle,fn,id){
  return `<button class="toolLine" id="${id}" onclick="${fn}">${I(icon)}<span>${label}</span><small>${esc(subtitle)}</small>${I('next')}</button>`
 }
 function mine(){
- const p=db.prefs,likes=db.dishes.filter(d=>d.like),sigs=db.dishes.filter(d=>d.signature),total=db.meals.length
+ const p=db.prefs,likes=visibleDishes().filter(d=>d.like),sigs=visibleDishes().filter(d=>d.signature),total=db.meals.length
  const cooked=db.meals.reduce((n,m)=>n+m.list.length,0)
- const top=db.dishes.map(d=>[d,notes(d.id).length]).filter(row=>row[1]).sort((a,b)=>b[1]-a[1]).slice(0,3)
+ const top=visibleDishes().map(d=>[d,notes(d.id).length]).filter(row=>row[1]).sort((a,b)=>b[1]-a[1]).slice(0,3)
  const lapse=sigs.map(d=>[d,daysSince(d.id)]).filter(([,days])=>Number.isFinite(days)&&days>=14).sort((a,b)=>b[1]-a[1])[0]
- const stats=[[total,'累计下厨','fullLog()'],[db.dishes.length,'收录菜谱',"openShelf('全部')"],[likes.length,'我的收藏',"openShelf('收藏')"],[sigs.length,'拿手菜',"openShelf('拿手菜')"]]
+ const stats=[[total,'累计下厨','fullLog()'],[visibleDishes().length,'收录菜谱',"openShelf('全部')"],[likes.length,'我的收藏',"openShelf('收藏')"],[sigs.length,'拿手菜',"openShelf('拿手菜')"]]
  main.innerHTML=`<section class="frame section kitchen">
  <div class="profileSide">
  <div class="intro">
@@ -1359,24 +1926,107 @@ function renderMonth(){
 function showHistory(){
  const str=historyQuery=$('#logQ')?.value.trim()||''
  const ls=db.meals.filter(m=>(!chosenDate||m.date===chosenDate)&&[m.date,m.slot,m.note,...m.list.flatMap(d=>[d.note,d.name])].join(' ').includes(str))
- $('#historyList').innerHTML=ls.map(m=>`<div class="mealRow"><button class="grow" onclick="viewMeal('${m.id}')">${plate(D(m.list[0].id))}<span><small>${dayText(m.date)} · ${m.slot}</small><strong>${esc(m.list.map(r=>r.name).join('、'))}</strong></span></button>${btn('再做一次',`withDraft(M('${m.id}').list.map(x=>x.id))`,'text')}</div>`).join('')||`<p class="quiet">${str?'没有匹配的记录':chosenDate?'这天还没有下厨记录':'第一顿饭记好后，就能在日历里找到它。'}</p>`
+ $('#historyList').innerHTML=ls.map(m=>`<div class="mealRow"><button class="grow" onclick="viewMeal('${m.id}')">${plate(D(m.list[0].id))}<span><small>${dayText(m.date)} · ${m.slot}</small><strong>${esc(m.list.map(r=>r.name).join('、'))}</strong></span></button>${m.list.some(r=>liveDish(D(r.id)))?btn('再做一次',`withDraft(M('${m.id}').list.map(x=>x.id))`,'text'):''}</div>`).join('')||`<p class="quiet">${str?'没有匹配的记录':chosenDate?'这天还没有下厨记录':'第一顿饭记好后，就能在日历里找到它。'}</p>`
 }
 
 const sizeText=bytes=>bytes<1000?bytes+' B':bytes<1e6?(bytes/1e3).toFixed(1)+' KB':bytes<1e9?(bytes/1e6).toFixed(2)+' MB':(bytes/1e9).toFixed(2)+' GB'
+// 只保留一次导入前的正式资料。快照和替换内容在同一个事务中提交。
+async function snapshot(){
+ const data=clone(db),pairs=[]
+ let bytes=0
+ for(const id of keySet(data)){
+  const pair={}
+  const parts=await Promise.all(pixels.map(n=>readPhoto(id,n)))
+  pixels.forEach((n,i)=>{if(parts[i])pair[n]=parts[i]})
+  const size=parts.reduce((n,item)=>n+(item?.size||0),0)
+  if(!pair[160]||!pair[512]||size!==photoSizes.get(id))throw Error('不完整的照片')
+  pairs.push([id,pair]);bytes+=size
+ }
+ return {stamp:Date.now(),data,pairs,bytes}
+}
+let restoring=false
+async function replaceKitchen(next,added,rollback=false){
+ if(restoring)return
+ restoring=true
+ document.body.inert=dlg.inert=true
+ try{
+  const before=kitchenDB?await snapshot():null
+  await commit(next,added,before)
+  clearDrafts()
+  closePanel(true);resetKitchen(next);go(3)
+  toast(kitchenDB?rollback?'已回到上次恢复前':'已恢复，可在数据与备份中撤回':'已恢复到临时模式，请及时备份')
+ }catch(e){
+  if(e.message==='conflict')await recover(e)
+  else toast('恢复失败，原数据未变动。请检查可用空间')
+ }finally{restoring=document.body.inert=dlg.inert=false}
+}
+async function rollbackImport(stamp){
+ if(!kitchenDB||restoring)return
+ const origin=pane.firstElementChild,at=revision
+ try{
+  const point=await readOne('kitchen','undoImport')
+  if(!dlg.open||pane.firstElementChild!==origin)return
+  if(!point||point.stamp!==stamp||revision!==at)return toast('记录已变动，请重新打开备份页')
+  const data=parseDB(point.data),added=new Map(point.pairs)
+  if(!confirm('回到上次恢复前的 '+data.meals.length+' 次下厨记录和对应菜谱？当前资料会成为新的还原点，未提交的菜谱草稿会清空。'))return
+  await replaceKitchen(data,added,true)
+ }catch{toast('还原点无法读取，当前资料未改动')}
+}
+async function removePoint(stamp){
+ if(!kitchenDB||restoring||!confirm('移除上次恢复前的还原点？当前菜谱、封面和下厨记录都会保留。'))return
+ try{
+  await new Promise((ok,no)=>{
+   const tx=kitchenDB.transaction('kitchen','readwrite'),main=tx.objectStore('kitchen')
+   tx.oncomplete=ok
+   tx.onabort=()=>no(tx.error)
+   const request=main.get('undoMeta')
+   request.onsuccess=()=>{
+    if(request.result?.stamp!==stamp)return tx.abort()
+    main.delete('undoImport');main.delete('undoMeta')
+   }
+  })
+  if($('#pointInfo')){
+   $('#pointInfo').remove()
+   toast('已移除还原点')
+  }
+ }catch{toast('未能移除，请重新打开备份页')}
+}
+async function offlineLabel(target){
+ if(!('serviceWorker' in navigator)||location.protocol==='file:')return
+ try{
+  const reg=await navigator.serviceWorker.ready
+  if(!target.isConnected||!reg.active||new URL(reg.active.scriptURL).href!==new URL('./sw.js',location.href).href)return
+  const cache=await caches.open('liu-cooker-r:'+new URL('./',location.href).pathname+':0.6')
+  if(await cache.match('./index.html'))target.textContent='刘大厨R v0.6 · 页面和内置菜图已缓存'
+ }catch{}
+}
+function prepareOffline(){
+ if('serviceWorker' in navigator&&isSecureContext&&location.protocol!=='file:'){
+  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})
+ }
+}
+
 async function backups(){
+ if(restoring)return
  await tail
+ const current=tab
+ let point
+ try{if(kitchenDB)point=await readOne('kitchen','undoMeta')}catch{}
+ if(current!==tab||dlg.open)return
  const bytes=[...photoSizes.values()].reduce((a,b)=>a+b,0)
  const linkCount=new Set(db.dishes.map(d=>d.remote).filter(Boolean)).size
  panel('本机数据',`<div class="localInfo">
  <h3>${kitchenDB?'保存在当前浏览器':'临时模式 · 离开前请备份'}</h3>
- <p>${db.dishes.length} 道菜谱　${db.meals.length} 次下厨</p>
+ <p>${db.dishes.filter(d=>!d.deleted).length} 道菜谱　${db.meals.length} 次下厨</p>
  <p>自选封面 ${photoSizes.size} 张　${sizeText(bytes)}</p>
  ${linkCount?`<p>GitHub 图片 ${linkCount} 张　仅保存链接</p>`:''}
  <small>${kitchenDB?'IndexedDB · ':''}同一张封面只算一次，内置菜图不计入</small>
- <small id="quotaText" hidden></small></div>
+ <small id="quotaText" hidden></small><small id="offlineState">刘大厨R v0.6</small></div>
  <p class="muted">${kitchenDB?'换设备、更换网页地址或清理浏览器前，请先导出备份。':'此处无法使用浏览器数据库。未导出的内容会在刷新或关闭后丢失。'}</p><div class="vline"></div>`+
  btn('导出完整备份'+I('arrow'),'exportAll(this)','pickLine')+btn('从备份恢复'+I('arrow'),"document.getElementById('restore').click()",'pickLine')+
- `<small>备份包含偏好、菜谱、菜单、下厨记录和相册封面。${linkCount?'GitHub 图片只备份链接。':''}兼容刘大厨R v0.2 至 v0.5.2 的备份。</small>`)
+ (point?`<div id="pointInfo">${btn('回到上次恢复前'+I('history'),`rollbackImport(${point.stamp})`,'pickLine')}<div><small>${new Date(point.stamp).toLocaleString('zh-CN')}${point.bytes?' · 封面 '+sizeText(point.bytes):''}</small>${btn('移除还原点',`removePoint(${point.stamp})`,'text')}</div></div>`:'')+
+ `<small>备份包含偏好、菜谱、菜单、下厨记录和相册封面。未提交的编辑草稿不在备份中。${linkCount?'GitHub 图片只备份链接。':''}兼容刘大厨R v0.2 至 v0.6 的备份。</small>`)
+ offlineLabel($('#offlineState'))
  const target=$('#quotaText')
  try{
   if(!kitchenDB||!navigator.storage?.estimate)return
@@ -1440,7 +2090,7 @@ async function unpackPhotos(list,data){
 
 function parseDB(raw){
  const fail=()=>{throw Error('文件不符合格式')},arr=(v)=>Array.isArray(v),text=s=>typeof s==='string',strings=x=>arr(x)&&x.every(text),safeID=x=>text(x)&&/^[a-zA-Z0-9_-]{1,80}$/.test(x)
- if(!raw||!arr(raw.dishes)||!raw.dishes.length||!arr(raw.groups)||raw.groups.length!==9||!arr(raw.meals)||!arr(raw.draft))fail()
+ if(!raw||!arr(raw.dishes)||(!raw.dishes.length&&raw.version!==4)||!arr(raw.groups)||raw.groups.length!==9||!arr(raw.meals)||!arr(raw.draft))fail()
  if(raw.version===undefined){
   const orig=raw.dishes.map((d,i)=>({...d,id:'p'+i,pic:i<=6?i:null,cat:d.cat==='家常菜'?'荤菜':d.cat,flav:original[i]?.flav||[],source:''}))
   const next=original.slice(7).filter(d=>!orig.some(a=>a.name===d.name)).map(d=>({...d,id:uid()}))
@@ -1451,7 +2101,9 @@ function parseDB(raw){
  const ids=new Set()
  for(const d of raw.dishes){
   if(!safeID(d.id)||ids.has(d.id)||![d.name,d.tip,d.mat,d.steps,d.cat,d.source??''].every(text)||!d.name.trim()||!strings(d.flav)||!strings(d.items)||![d.serv,d.time,d.pots].every(n=>Number.isInteger(n)&&n>=0)||!(d.pic===null||Number.isInteger(d.pic)&&d.pic>=0&&d.pic<10))fail()
-  d.signature=d.signature===true
+  d.signature=d.signature===true;d.like=d.like===true
+  d.deleted=d.deleted===true;d.archived=d.archived===true||d.deleted
+  if(d.amounts!=null&&(!arr(d.amounts)||!d.amounts.every(x=>strings(x)&&x.length===2&&d.items.includes(x[0]))))fail()
   if(d.cover!=null||d.pic!==null)delete d.remote
   if(d.remote!=null){d.remote=ghImage(d.remote);if(!d.remote)fail()}
   if(raw.version<4)delete d.cover
@@ -1465,7 +2117,12 @@ function parseDB(raw){
   if(!safeID(m.id)||mids.has(m.id)||!text(m.date)||!/^\d{4}-\d{2}-\d{2}$/.test(m.date)||!slots.includes(m.slot)||!text(m.note)||!arr(m.list)||!m.list.length||!listOK(m.list.map(r=>r.id))||!m.list.every(r=>text(r.name)&&text(r.note)))fail()
   mids.add(m.id)
  }
- return {version:4,prefs:cleanPrefs(raw.prefs),groups:raw.groups,dishes:raw.dishes,draft:raw.draft,checked:raw.checked||[],meals:raw.meals,combos:raw.combos}
+ const activeIDs=new Set(raw.dishes.filter(liveDish).map(d=>d.id))
+ const draft=raw.draft.filter(id=>activeIDs.has(id))
+ const items=new Set(raw.dishes.filter(d=>draft.includes(d.id)).flatMap(d=>d.items))
+ const checked=(raw.checked||[]).filter(x=>items.has(x))
+ raw.meals.sort((a,b)=>b.date.localeCompare(a.date)||slots.indexOf(b.slot)-slots.indexOf(a.slot))
+ return {version:4,prefs:cleanPrefs(raw.prefs),groups:raw.groups,dishes:raw.dishes,draft,checked,meals:raw.meals,combos:raw.combos}
 }
 $('#restore').onchange=async e=>{
  const f=e.target.files[0];e.target.value='';if(!f)return
@@ -1483,16 +2140,11 @@ $('#restore').onchange=async e=>{
  if(revision!==at)return toast('当前记录已变动，请重新选择备份')
  const links=new Set(next.dishes.map(d=>d.remote).filter(Boolean))
  const note=links.size?'另有 '+links.size+' 个外部图片链接，查看时会访问 GitHub。':''
- if(!confirm('恢复后将替换当前浏览器里的资料。备份包含 '+next.dishes.length+' 道菜谱、'+next.meals.length+' 次下厨和 '+added.size+' 张自选封面。'+note+'确认恢复？'))return
- document.body.inert=true
- try{
-  await commit(next,added)
-  resetKitchen(next);go(3);toast(kitchenDB?'已恢复':'已恢复到临时模式，请及时备份')
- }catch(e){
-  if(e.message==='conflict')await recover(e)
-  else toast('恢复失败，原数据未变动')
- }finally{document.body.inert=false}
+ if(!confirm('恢复后将替换当前浏览器里的资料。备份包含 '+next.dishes.filter(d=>!d.deleted).length+' 道菜谱、'+next.meals.length+' 次下厨和 '+added.size+' 张自选封面。'+note+(kitchenDB?'当前正式资料会成为新的还原点。':'当前为临时模式，无法撤销。')+'未提交的菜谱草稿会清空。确认恢复？'))return
+ await replaceKitchen(next,added)
 }
+
 boot()
+prepareOffline()
 </script>
 </body></html>
