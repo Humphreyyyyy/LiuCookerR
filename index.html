@@ -5,7 +5,7 @@
 <title>刘大厨R · 灶台</title>
 <link rel="icon" type="image/png" href="./icons/01.png"><link rel="apple-touch-icon" sizes="180x180" href="./icons/01.png">
 <style>*{box-sizing:border-box}
-:root{--paper:#FFFDFA;--accent:#7A3429;--on:#FFF4DC;--beak:#FFBD33;--ink:#31221E;--sub:#786660;--soft:#F6E8E1;--hair:#EEE4DC;--tint:#F8F2EE;--serif:"Songti SC","STSong","Noto Serif CJK SC",SimSun,serif;--safe:env(safe-area-inset-bottom,0px);--head:86px;--dock:0px;--edge:5vw;--photo-a:url("./dishes/a.webp");--photo-b:url("./dishes/b.webp")}
+:root{--paper:#FFFDFA;--accent:#7A3429;--on:#FFF4DC;--beak:#FFBD33;--ink:#31221E;--sub:#786660;--soft:#F6E8E1;--hair:#EEE4DC;--tint:#F8F2EE;--serif:"Songti SC","STSong","Noto Serif CJK SC",SimSun,serif;--safe:env(safe-area-inset-bottom,0px);--head:86px;--dock:0px;--edge:5vw}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-text-size-adjust:100%}
 button,input,textarea,select{font:inherit;color:inherit}button{border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .18s,background-color .18s,scale .16s;touch-action:manipulation}button:active{scale:.965}button:disabled{opacity:.4;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none;flex:none}h1,h2,h3,p{margin:0}h1,h2,h3,strong,b{font-weight:650}h2{font-size:26px;line-height:1.4}h3{font-size:18px}p{overflow-wrap:anywhere;white-space:pre-wrap}small,.muted{font-size:14px;color:var(--sub);font-weight:400}
 .frame{width:min(1152px,100% - 2 * var(--edge));margin:auto}
@@ -357,6 +357,12 @@ dialog.pulling{transition:none}
 #pointInfo small,#pointInfo .text{font-size:12px}
 #pointInfo button.text{min-height:38px;flex:none}
 
+
+.plate.stock{overflow:hidden;isolation:isolate}
+.plate.stock img{position:absolute;display:block;max-width:none;max-height:none;pointer-events:none;user-select:none}
+@media(min-width:781px){.catalogTitle+.search{width:300px}}
+@media(min-width:1200px){.catalog{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:38px}}
+.recipeRef{margin-left:12px;font-size:12px;font-weight:400;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -603,7 +609,200 @@ function toggleSignature(id,b){
  save(d.signature?'已记为拿手菜':'已取消拿手菜')
 }
 
-let db={version:4,prefs:cleanPrefs(),dishes:original.map(d=>({...d})),groups,draft:[],meals:[],combos:[]}
+// 本期家庭菜谱。图号固定，改菜单顺序不会影响老封面、历史和用户另存的菜谱。
+// 每项依次是图号、菜名、时间、分类、口味、备料、关键和做法。默认两人份。
+const homeRecipes=[
+ [10,'萝卜排骨汤',85,'汤羹','清爽 鲜香',
+  '排骨:一斤 白萝卜:半根 姜:三片 小葱:两根 盐:适量',
+  '先把排骨炖出鲜味，再放萝卜。筷子能穿过萝卜，夹起来还完整，正好。',
+  '排骨冷水下锅，煮开撇去浮沫，捞出用温水洗净。白萝卜去皮，切大滚刀块。|洗净锅，放排骨、姜片和一个葱结，加约一升半热水。烧开转小火，盖上盖，留一点缝。|保持汤面轻轻冒泡，炖约 45 分钟。排骨开始软了，捞掉葱结，放萝卜。|再炖约 20 分钟，尝汤后加盐，盛出来撒点葱花。'],
+ [11,'干锅花菜',20,'荤菜','下饭 香辣',
+  '花菜:半颗 五花肉:一小块 蒜:三瓣 干辣椒:两只 生抽:一勺 食用油:少许 盐:少许',
+  '选梗长、花球松的花菜，顺着梗切小。家里火小，摊开煎出焦边再翻。',
+  '花菜掰小朵，粗梗对半切，洗净沥干。五花肉切薄片，蒜切片，干辣椒剪段。|锅里抹薄油，下五花肉片，中小火煸熟出油，拨到锅边。蒜片和辣椒下锅炒香。|倒入花菜，转中大火铺开，隔一会儿再翻。梗还硬就沿锅边加一勺水，盖半分钟。|开盖炒干水汽，沿锅边淋生抽，尝味补盐，翻匀出锅。'],
+ [1,'番茄炒蛋',12,'其他','清爽 酸甜 下饭',
+  '番茄:两个 鸡蛋:三个 小葱:一根 盐:少许 白糖:视酸度加 食用油:两勺',
+  '留半个番茄最后下，既有浓汁又吃得到果肉。',
+  '番茄切块，留半个放在一边。鸡蛋加少许盐打散，小葱切葱花。|油热倒蛋液，等边缘蓬起，用铲子从边上向中间轻推，刚凝固就盛出。|锅里留底油，炒软大部分番茄，加盐压出汁，过酸就加一点糖。|倒入预留的番茄和鸡蛋，轻轻翻到蛋块裹上汁、完全熟透，撒葱花。'],
+ [12,'爆炒花甲',18,'荤菜','鲜香 香辣 下饭',
+  '花甲:一斤（已吐沙） 姜:三片 蒜:三瓣 小米椒:一只 小葱:两根 生抽:半勺 料酒:一勺 食用油:一勺',
+  '花甲本身带咸味。先把葱姜蒜炒香，再让熟花甲裹一层薄汁。',
+  '刷洗花甲，丢弃破壳和下锅前已开口的。姜切丝，蒜切末，葱切段，小米椒切圈。|花甲放入沸水，开壳后继续沸煮 3～5 分钟，捞起沥水。仍未完全开壳的丢弃。|洗净锅，热油炒香姜、蒜、葱白和小米椒。倒入花甲，沿锅边烹料酒，淋少许生抽。|转大火，撒葱绿，翻几下让汁沾在花甲肉上，立即装盘。'],
+ [0,'青椒肉丝',18,'荤菜','鲜香 下饭',
+  '里脊肉:一小块 青椒:三个 蒜:两瓣 生抽:一勺 淀粉:一小勺 食用油:两勺 盐:少许',
+  '肉丝变色先盛出来，青椒炒出香气，再让肉丝回锅。',
+  '里脊切细丝，加半勺生抽、一勺水和淀粉抓匀，拌一点油，腌十分钟。青椒去籽切丝，蒜切末。|热锅下油，摊开肉丝，划散至表面变色，先盛出。|用余油炒香蒜末，下青椒丝大火炒至断生。|肉丝连汁回锅，沿锅边淋剩余生抽，炒至肉丝熟透，尝味补盐。'],
+ [3,'爆炒小青菜',8,'素菜','清爽 鲜香',
+  '小青菜:一大把 蒜:两瓣 食用油:一勺 盐:少许',
+  '粗菜梗纵向剖开，梗先贴锅底，叶子晚一点下。',
+  '青菜掰开洗净，粗梗和叶子分开放，尽量沥干。蒜切碎。|热锅下油，煸香一半蒜末，先炒菜梗，边缘略透再加菜叶。|大火从下往上翻，叶片变软时放盐和剩下的蒜末，炒熟就盛出来。'],
+ [14,'鲫鱼汤',35,'汤羹','鲜香 浓郁',
+  '鲫鱼:一条 姜:四片 小葱:两根 食用油:一勺 盐:适量 白胡椒粉:少许',
+  '鱼皮煎定形再翻面。加开水后先让汤滚一阵，汤色更容易变白。',
+  '处理干净的鲫鱼洗去腹内黑膜，擦干两面。葱白打结，葱绿切末。|热锅下油，放姜片，鲫鱼滑入锅中。中火煎到鱼皮能轻松离锅，再翻面煎至微黄。|倒入约四碗开水，放葱结，中大火滚煮约 8 分钟，再转中小火煮约 12 分钟，直到厚处鱼肉熟透、易剥离。|取出葱结，放盐、白胡椒粉，撒葱花。盛汤时用细筛滤去小刺。'],
+ [8,'蒜蓉黄瓜',10,'凉菜','清爽 酸甜',
+  '黄瓜:两根 蒜:三瓣 香醋:一勺 生抽:一勺 白糖:一小撮 盐:少许 花生米:一小把（熟） 小米椒:一只（可省）',
+  '黄瓜拍出裂缝再切块，倒掉腌出来的水，临上桌再拌蒜汁。',
+  '黄瓜洗净，用刀背拍裂，切成小块，撒少量盐拌匀，静置五分钟。|蒜捣成蓉，和香醋、生抽、白糖调匀，能吃辣就加小米椒圈。|倒掉黄瓜出的水，拌入蒜汁，最后放熟花生米。'],
+ [19,'药芹炒肉丝',18,'荤菜','鲜香 清爽 下饭',
+  '药芹:一小把 里脊肉:一小块 姜:两片 生抽:半勺 淀粉:一小勺 食用油:两勺 盐:少许',
+  '药芹留几片嫩叶。梗炒到刚断生，叶子最后兜两下，芹香更足。',
+  '药芹洗净，摘下嫩叶，梗切成手指长的段。姜切丝。|里脊切细丝，用生抽、一勺水和淀粉抓匀，加几滴油腌约十分钟。|热锅下油，炒散肉丝至变色，先盛出。用底油炒香姜丝，倒药芹梗大火翻炒。|肉丝回锅，炒到熟透，加盐，放嫩叶翻匀出锅。'],
+ [9,'番茄蛋汤',12,'汤羹','清爽 酸甜 鲜香',
+  '番茄:一个 鸡蛋:两个 小葱:一根 食用油:少许 盐:适量',
+  '汤面微微翻滚时淋蛋液，等蛋花浮起来再推开。',
+  '番茄切小块，鸡蛋充分打散，葱白和葱绿分开切。|锅里滴一点油，炒香葱白，倒番茄加少量盐，炒到汤汁变红。|加约三碗水烧开，再煮两分钟。转中小火，沿锅面细细地淋一圈蛋液。|蛋花定形后轻推，煮到蛋液完全凝固，尝味补盐，撒葱花。'],
+ [20,'手撕包菜',12,'素菜','下饭 香辣',
+  '包菜:半颗 蒜:三瓣 干辣椒:两只 生抽:一勺 香醋:半勺 食用油:两勺 盐:少许',
+  '厚梗拍松，叶子撕大块。留一点醋起锅前淋，香味更明显。',
+  '包菜掰开洗净、沥干，撕去硬芯，厚梗另放。蒜切片，干辣椒剪段。|油热后转中火，炒香蒜片和干辣椒。先下厚梗，再下包菜叶。|开大火把菜摊开，边缘有一点焦黄就翻动。沿锅边淋生抽，尝味加盐。|叶片刚软、梗还脆时淋香醋，翻匀出锅。'],
+ [16,'广式牛肉丸汤',18,'汤羹','鲜香 清爽',
+  '手打牛肉丸:六到八颗 蒜:半头 药芹:一根 食用油:两勺 白胡椒粉:少许 盐:适量',
+  '蒜头油是关键。蒜粒刚转浅金色就连油倒出来，余温还会把颜色追深一点。',
+  '蒜切成大小均匀的小粒，药芹切细末。|小锅里冷油下蒜粒，小火不停搅，浅金色时连油盛到耐热碗里。|锅里加约三碗水烧开，下手打牛肉丸，按包装要求煮到中心熟透。尝汤后加盐和白胡椒粉。|碗底放药芹末，舀入热汤和牛丸。每碗淋一小勺蒜头油，带上金黄的蒜酥。'],
+ [13,'香葱炒豆芽',9,'素菜','清爽 鲜香',
+  '绿豆芽:一盘 小葱:四根 食用油:一勺 盐:少许',
+  '香葱切长段，葱白炝锅，葱绿最后下，跟豆芽一起夹着吃。',
+  '绿豆芽挑净洗好，沥干水。小葱切三四厘米长，葱白、葱绿分开。|大火热锅下油，爆香葱白，放豆芽迅速翻散，别一次塞满锅。|炒到豆芽完全熟透，加入盐和葱绿，翻匀便装盘。'],
+ [15,'昂刺鱼豆腐汤',30,'汤羹','鲜香 清爽',
+  '昂刺鱼:两条 豆腐:半盒 姜:三片 小葱:两根 食用油:一勺 盐:适量 白胡椒粉:少许',
+  '豆腐切大块，放进去以后轻晃锅，让它吸足鱼汤，少用铲子翻。',
+  '取处理好的昂刺鱼，留意背鳍和胸鳍的硬刺，洗净擦干。嫩豆腐切块，葱切段。|锅里下油，煸香姜片和葱白，放鱼两面略煎。|加开水没过鱼身，烧开后滚煮五分钟。沿锅边滑入豆腐，转中小火煮约十分钟，鱼肉厚处熟透、能轻松剥离。|加盐和白胡椒粉调味，撒葱段，连鱼带豆腐盛入汤碗。'],
+ [24,'蒜爆空心菜',9,'素菜','鲜香 清爽',
+  '空心菜:一把 蒜:半头 食用油:两勺 盐:少许',
+  '蒜末分两拨。第一拨煸香底油，第二拨临出锅再给，让蒜香留在菜上。',
+  '空心菜去掉老梗，嫩梗拍裂切段，叶子另放。洗净甩干，蒜拍碎切末。|油热下大半蒜末，闻到蒜香马上下梗，大火炒到颜色转亮。|倒入叶子，快速从锅底翻起，加盐和剩余蒜末，炒熟马上装盘。'],
+ [17,'肉圆汤',28,'汤羹','鲜香 清爽',
+  '猪肉馅:半斤 小青菜:三四棵 姜:两片 小葱:两根 淀粉:一小勺 盐:适量 白胡椒粉:少许',
+  '肉馅分次吃进葱姜水。下肉圆时让汤轻轻冒泡，肉圆表面就不容易散。',
+  '葱白和姜拍松，泡进小半碗温水，揉出味后取两三勺水。小青菜掰开洗净，葱绿切末。|猪肉馅加盐、白胡椒粉，分次加葱姜水，朝一个方向搅到黏手，拌入淀粉。|锅里加三碗水，烧到微开。用勺子团成核桃大小的肉圆，逐个下锅。|肉圆定形后转中火，煮到最大一颗的中心也熟透（中心温度至少 71°C）。加青菜煮熟，加盐调味，撒葱花。'],
+ [22,'爆炒油麦菜',8,'素菜','清爽',
+  '油麦菜:两棵 蒜:两瓣 盐:少许 食用油:一勺',
+  '油麦菜的叶尖特别容易塌，先把靠根的脆段炒热，再下叶尖。',
+  '油麦菜去根，掰开洗净，甩掉水分，切成约一掌长的段，叶尖分开放。蒜切片。|热油下蒜片，闻到香味就下靠根的脆段，大火快速翻炒。|倒入叶尖，用铲子从下往上兜，叶片熟软后撒盐翻匀，马上盛出。'],
+ [28,'青椒炒肚片',12,'荤菜','鲜香 下饭',
+  '熟猪肚:一小盘 青椒:两个 姜:两片 蒜:两瓣 料酒:半勺 生抽:半勺 盐:少许 食用油:一勺',
+  '用已经煮软的熟猪肚，斜刀片薄。肚片先煸去水汽，青椒才有锅香。',
+  '熟猪肚斜刀片成薄片，青椒去籽切菱形块，姜切丝，蒜切片。|热锅下油炒香姜蒜，放肚片翻炒，沿锅边烹半勺料酒，炒到水汽散去、肚片热透。|放青椒，大火翻到断生，加生抽，按肚片本身的咸淡补盐。'],
+ [21,'煨苋菜',13,'素菜','鲜香 清爽',
+  '红苋菜:一把 蒜:四瓣 食用油:一勺 盐:适量',
+  '要留点红汤。先把苋菜炒软，再盖上锅盖煨一会儿，让梗也吃进蒜香。',
+  '苋菜择去老梗，多换几次水洗掉根部的沙，嫩梗和叶分开放。蒜拍松，保留大块。|锅里下油，中小火煸香蒜瓣，先炒嫩梗，再放叶子，炒到叶片变软、渗出红汁。|加三四勺热水，盖上锅盖，中小火煨两三分钟。|开盖尝一截梗，软嫩后加盐，连汤带菜倒进深盘。'],
+ [18,'鸭血汤',15,'汤羹','鲜香',
+  '鸭血:一盒（熟制） 姜:两片 小葱:一根 香菜:两根 白胡椒粉:少许 盐:适量',
+  '鸭血切厚片，汤滚了再转小火轻煮，盛进碗里再撒白胡椒。',
+  '熟制鸭血切厚片，按包装要求处理。姜切丝，葱和香菜切碎。|锅里加三碗清水和姜丝，烧开后滑入鸭血，再次烧开后转小火。|按包装要求煮至鸭血中心充分热透，撇去浮沫，加盐调味。|盛入碗中，撒葱花、香菜和白胡椒粉。'],
+ [25,'清炒豌豆尖',7,'素菜','清爽 鲜香',
+  '豌豆尖:两大把 食用油:一勺 盐:少许',
+  '从顶端往下掐，能轻松掐断的才留。少放调味，吃的就是那股嫩豆香。',
+  '豌豆尖掐掉发韧的梗和老须，洗净沥干，轻轻抖散。|锅烧热下油，先放稍粗的嫩梗，再下带叶的尖，火开大，用筷子和锅铲一起翻散。|炒到叶子熟软、梗还嫩脆，撒一小撮盐，兜匀就出锅。'],
+ [29,'青椒炒肺片',12,'荤菜','下饭 香辣',
+  '熟猪肺:一小盘 青椒:两个 红椒:半个 蒜:两瓣 姜:两片 生抽:半勺 料酒:半勺 食用油:一勺',
+  '用熟制肺片。先把表面水汽煸掉，调味只需一点，别让肺片吸满酱油。',
+  '熟猪肺切薄片、沥干。青红椒去籽切块，姜蒜切片。|油热下姜蒜，放肺片摊开煸炒，沿锅边淋料酒，翻炒至中心热透。|加青红椒块大火炒至断生，尝一下咸淡，再酌量淋生抽，翻匀收干。'],
+ [23,'爆炒鸡毛菜',6,'素菜','清爽',
+  '鸡毛菜:一大捧 食用油:一勺 盐:少许',
+  '鸡毛菜细嫩，整棵下锅。锅小就分两次炒，盛盘后别堆得太高。',
+  '剪去细根，在水里轻轻拨洗几遍，捞出沥干。|锅烧热下油，放鸡毛菜，马上用铲子从底下把菜翻上来。|整锅菜刚刚塌下去就撒盐，迅速翻炒到熟，摊开装盘。'],
+ [26,'清炒菠菜',10,'素菜','清爽',
+  '菠菜:一把 食用油:一勺 盐:少许',
+  '嫩红根可以留一小截，根部划开洗净。焯完轻轻沥水，叶子就不会团成一坨。',
+  '菠菜去掉老根，粗根纵向剖开，洗掉泥沙，长的切两段。|锅里水烧开，根部先入水，再把叶子浸入，变软后捞起沥干。|倒掉水，擦干锅，热油后下菠菜翻散，撒盐炒匀至熟，马上出锅。'],
+ [27,'清炒杭白菜',9,'素菜','清爽 鲜香',
+  '杭白菜:一棵 食用油:一勺 盐:适量',
+  '白梗斜切成片，先炒到边缘透亮。让菜叶裹一点自己出的汁就够了。',
+  '杭白菜一片片掰开洗净。白梗斜切，叶子撕成大块，分开沥干。|锅热下油，先把白梗平铺开，翻炒到边缘略透明。|倒入菜叶，大火炒软，放盐再翻几下，白梗熟了还带脆劲时盛出。']
+].map(([pic,name,time,cat,taste,ingredients,tip,method])=>{
+ const amounts=ingredients.split(' ').map(s=>s.split(':'))
+ return {id:'p'+pic,pic,name,time,cat,tip,mat:'',steps:method.split('|').join('\n'),flav:taste.split(' '),amounts,items:amounts.map(a=>a[0]),serv:2,pots:cat==='凉菜'?0:1,like:false,signature:false,source:''}
+})
+
+
+const edition=7
+const homeByPic=new Map(homeRecipes.map(d=>[d.pic,d]))
+const nameHints=new Map([
+ ['萝卜排骨汤','白萝卜排骨汤 排骨萝卜汤 排骨白萝卜汤 排骨炖萝卜'],
+ ['广式牛肉丸汤','手打肉丸汤 牛丸汤 手打牛丸汤 手打牛肉丸汤 广式牛丸汤 蒜头油牛肉丸汤'],
+ ['肉圆汤','猪肉丸汤 猪肉圆汤 肉丸汤'],
+ ['昂刺鱼豆腐汤','昂公 昂公汤 昂公豆腐汤 黄辣丁汤 黄辣丁豆腐汤 黄颡鱼 汪刺鱼 昂刺豆腐汤'],
+ ['香葱炒豆芽','葱段炒豆芽 炒绿豆芽 豆芽炒香葱'],
+ ['爆炒小青菜','蒜蓉小青菜 爆炒青菜 清炒青菜 上海青'],
+ ['番茄蛋汤','番茄蛋花汤 西红柿鸡蛋汤 番茄鸡蛋汤 西红柿蛋汤'],
+ ['番茄炒蛋','西红柿炒鸡蛋 西红柿炒蛋 番茄炒鸡蛋'],
+ ['药芹炒肉丝','肉丝炒药芹 芹菜炒肉丝 芹菜肉丝 药芹肉丝'],
+ ['青椒肉丝','肉丝炒青椒 青椒炒肉丝'],['爆炒花甲','炒花蛤 辣炒花甲'],
+ ['青椒炒肚片','青椒肚片 猪肚炒青椒 肚子炒青椒 青椒炒猪肚'],['青椒炒肺片','肺片炒青椒 青椒肺片'],
+ ['蒜蓉黄瓜','蒜香拍黄瓜 蒜泥黄瓜 拍黄瓜'],['蒜爆空心菜','蒜蓉空心菜 蒜泥空心菜'],
+ ['煨苋菜','红米苋 炒苋菜'],['干锅花菜','干锅有机花菜 干锅菜花'],
+ ['清炒豌豆尖','炒豌豆苗 清炒豆苗']
+])
+const pantryNames=new Map([
+ ['昂刺鱼','昂公 黄辣丁 黄颡鱼 汪刺鱼'],['番茄','西红柿'],['药芹','小芹菜 香芹'],
+ ['小葱','香葱'],['蒜','大蒜 蒜头'],['姜','生姜'],['绿豆芽','豆芽'],
+ ['花甲','花蛤'],['手打牛肉丸','牛丸 牛肉丸'],['里脊肉','肉丝 猪里脊'],['红苋菜','米苋']
+])
+function supplementPantry(target,recipes){
+ const seen=new Set(target.flatMap(g=>g[1]))
+ const types=new Map(groups.flatMap((g,i)=>g[1].map(x=>[x,i])))
+ for(const x of ['排骨','昂刺鱼','花甲','手打牛肉丸','猪肉馅','鸭血','熟猪肚','熟猪肺'])types.set(x,1)
+ types.set('干辣椒',8)
+ for(const {items} of recipes)for(const x of items){
+  if(seen.has(x))continue
+  target[types.get(x)??0][1].push(x)
+  seen.add(x)
+ }
+}
+function freshBook(){
+ const stock=groups.map(([name,items])=>[name,[...items]])
+ supplementPantry(stock,homeRecipes)
+ return {version:4,edition,prefs:cleanPrefs(),groups:stock,dishes:JSON.parse(JSON.stringify(homeRecipes)),draft:[],checked:[],meals:[],combos:[]}
+}
+function untouched(d,base){
+ return !!base&&!d.cover&&!d.remote&&!d.source&&!d.amounts?.length&&
+  ['name','time','serv','pots','cat','mat','tip','steps','pic'].every(k=>d[k]===base[k])&&
+  ['flav','items'].every(k=>JSON.stringify(d[k])===JSON.stringify(base[k]))
+}
+function isReference(d){
+ const seed=homeByPic.get(d.pic)
+ return !!seed&&seed.id===d.id&&seed.name===d.name&&d.steps===seed.steps&&d.tip===seed.tip
+}
+// 只迁移旧版的原样示例。保留用户原 ID、历史菜名、封面引用和显式的归档、删除选择。
+function bringInRecipes(data){
+ if(data.edition>=edition)return data
+ const used=new Set([...data.draft,...data.combos.flatMap(c=>c.ids),...data.meals.flatMap(m=>m.list.map(r=>r.id))])
+ const names=new Set(data.dishes.map(d=>d.name.trim())),ids=new Set(data.dishes.map(d=>d.id))
+ const personal=[],added=[],archived=[],replacements=new Map()
+ for(const d of data.dishes){
+  const base=original.find(x=>x.id===d.id)
+  if(d.archived||d.deleted){archived.push(d);continue}
+  if(!untouched(d,base)||readDraft('dish:'+d.id)||readDraft('variant:'+d.id)){
+   personal.push(d);continue
+  }
+  const next=homeByPic.get(d.pic)
+  if(next){
+   if(d.name!==next.name&&names.has(next.name)){personal.push(d);continue}
+   replacements.set(d.id,{...clone(next),like:d.like,signature:d.signature})
+  }else if(d.like||d.signature||used.has(d.id))personal.push(d)
+  else archived.push({...d,archived:true})
+ }
+ for(const seed of homeRecipes){
+  if(seed.pic<10){
+   if(replacements.has(seed.id))added.push(replacements.get(seed.id))
+   continue
+  }
+  const variants=[seed.name,...(nameHints.get(seed.name)||'').split(' ').filter(Boolean)]
+  if(variants.some(name=>names.has(name)))continue
+  const entry=clone(seed)
+  if(ids.has(entry.id))entry.id=uid()
+  ids.add(entry.id);added.push(entry)
+ }
+ supplementPantry(data.groups,added)
+ data.dishes=[...personal,...added,...archived]
+ data.edition=edition
+ return data
+}
+
+let db=freshBook()
 const D=id=>db.dishes.find(d=>d.id===id),man=(id)=>db.draft.includes(id)
 function notes(id){return db.meals.filter(m=>m.list.some(r=>r.id===id))}
 function latest(id){return notes(id).map(m=>m.list.find(r=>r.id===id)).find(r=>r.note)?.note||''}
@@ -767,8 +966,18 @@ async function boot(){
  }
  initView()
  confirmed=clone(db)
- if(!existing&&kitchenDB&&info.startsWith('已读取')){
-  try{await commit(confirmed,new Map())}catch{info='旧版资料尚未存入，请导出备份'}
+ const upgrade=existing&&!(existing.value.edition>=edition)
+ if(kitchenDB&&(upgrade||!existing&&info.startsWith('已读取'))){
+  try{
+   await commit(confirmed,new Map())
+   if(upgrade)info='家常菜谱已更新，原有记录已保留'
+  }catch(e){
+   if(e.message==='conflict'){
+    const saved=await readOne('kitchen','current')
+    db=parseDB(saved.value);revision=saved.revision;photoSizes=new Map(saved.sizes)
+    confirmed=clone(db);initView()
+   }else info='新版菜谱暂未存入，请检查本机空间'
+  }
  }
  document.body.inert=false
  go(0)
@@ -779,16 +988,23 @@ async function boot(){
  }else if(info)toast(info)
 }
 const layouts=[[1,255,264,469],[0,934,311,596],[1,760,264,469],[1,253,763,470],[1,752,761,468],[1,248,1264,470],[0,311,930,592],[0,310,313,592],[0,932,932,594],[1,751,1264,476]]
-function stockPlate(d){
+
+// 一张方形菜图包含四个餐盘，尺寸按各自的外沿定位。旧图的十个位置保持不变。
+const stockFiles=['a','b','c','d','e','f','g']
+for(let sheet=2;sheet<stockFiles.length;sheet++){
+ const coords=[[311,313,594],[933,312,594],[311,931,593],[933,932,594]]
+ for(const row of coords)layouts.push([sheet,...row])
+}
+function stockPlate(d,big=false){
  const pos=layouts[d?.pic]
  if(!pos)return `<span class="plate noPic">${I('dish')}</span>`
- const [b,x,y,l]=pos, w=b?1024:1254,h=b?1536:1254
- return `<span class="plate" style="background-image:var(--photo-${b?'b':'a'});background-size:${w/l*100}% ${h/l*100}%;background-position:${(x-l/2)/(w-l)*100}% ${(y-l/2)/(h-l)*100}%"></span>`
+ const [sheet,x,y,l]=pos,w=sheet===1?1024:1254,h=sheet===1?1536:1254
+ return `<span class="plate stock"><img src="./dishes/${stockFiles[sheet]}.webp" alt="" draggable="false" loading="${big?'eager':'lazy'}" style="width:${w/l*100}%;height:${h/l*100}%;left:${(l/2-x)/l*100}%;top:${(l/2-y)/l*100}%"></span>`
 }
 // 预置菜沿用原始图片及其排版，不重新缩放编码。个人照片按页面所需像素加载。
 function plate(d,big=false){
  if(d?.remote&&ghImage(d.remote))return linkedPlate(d.remote,big)
- if(!d?.cover)return stockPlate(d)
+ if(!d?.cover)return stockPlate(d,big)
  return `<span class="plate"><img class="cover" alt="" draggable="false" data-image="u${d.cover}" data-priority="${big?'high':'normal'}"></span>`
 }
 function requestedSize(img){
@@ -971,8 +1187,9 @@ function rank(d){
  return 3*Number(d.like)+Math.min(4,log.length)+(days<3?-6:days>=14&&log.length?2:0)
 }
 function recompute(keep){
- const hint=['p7','p1','p3','p9','p8']
- deck=db.dishes.filter(pool).sort((a,b)=>rank(b)-rank(a)||(hint.indexOf(a.id)+6)%6-(hint.indexOf(b.id)+6)%6).map(d=>d.id)
+ const hint=['p10','p1','p3','p19','p16','p13','p8','p9','p23']
+ const order=id=>hint.includes(id)?hint.indexOf(id):hint.length
+ deck=db.dishes.filter(pool).sort((a,b)=>rank(b)-rank(a)||order(a.id)-order(b.id)).map(d=>d.id)
  pos=Math.max(0,deck.indexOf(keep))
 }
 const active=()=>D(deck[pos])
@@ -1242,7 +1459,7 @@ function catalog(){
 }
 function catalogAll(){lastCatalog=null;recipeFilter='全部';catalog()}
 function matches(d,q){
- const text=[d.name,d.cat,d.mat,d.tip,d.steps,d.source,...d.items,...d.flav].join(' ').toLowerCase()
+ const text=[d.name,nameHints.get(d.name),d.cat,d.mat,d.tip,d.steps,d.source,...d.items,...d.items.map(x=>pantryNames.get(x)),...d.flav].join(' ').toLowerCase()
  return q.toLowerCase().split(/[\s、,，+＋]+/).filter(Boolean).every(x=>text.includes(x))
 }
 function renderShelf(){
@@ -1271,7 +1488,7 @@ function detail(id,back=null){
  ${last?`<h3>${dayText(logs.find(m=>m.list.some(r=>r.id===id&&r.note)).date)} · 下厨手记</h3><p class="hint">${esc(last)}</p>`:''}
  ${d.tip&&last!==d.tip?`<h3>好吃的关键</h3><p class="hint">${esc(d.tip)}</p>`:''}
  <h3>备料</h3>${materialLines(d)}
- <h3>做法</h3><div class="steps">${steps.map((s,i)=>`<i>${i+1}</i><p>${esc(s)}</p>`).join('')}</div>${!steps.length?'<small>暂未填写</small>':''}
+ <h3>做法${isReference(d)?'<small class="recipeRef">家庭灶参考</small>':''}</h3><div class="steps">${steps.map((s,i)=>`<i>${i+1}</i><p>${esc(s)}</p>`).join('')}</div>${!steps.length?'<small>暂未填写</small>':''}
  ${d.source?`<h3>参考与调整</h3><p class="reference">${sourceLinks(d.source)}</p>`:''}
  ${dishActions(d)}
  ${logs.length?`<h3>做过 ${logs.length} 次</h3>${logs.map(m=>`<button class="pickLine" onclick="viewMeal('${m.id}')"><span class="grow">${dayText(m.date)} · ${m.slot}<small>${esc(m.list.find(r=>r.id===id).note)}</small></span>${I('next')}</button>`).join('')}`:''}`,
@@ -1345,7 +1562,7 @@ function attachCoverEditor(d){
  root.querySelector('.showMore').onclick=e=>{
   linksVisible(false)
   if(more.hidden&&!more.childNodes.length){
-   const stock=original.map((_,pic)=>({pic,name:original[pic].name}))
+   const stock=[...homeRecipes,...original.filter(d=>!homeByPic.has(d.pic))].map(({pic,name})=>({pic,name}))
    const custom=[...keySet(db)].map(id=>db.dishes.find(r=>r.cover===id))
    const links=new Map(db.dishes.filter(d=>d.remote).map(d=>[d.remote,d]))
    for(const item of custom.concat([...links.values()],stock)){
@@ -1737,21 +1954,47 @@ function savePrep(){
 
 let pairs=[],pairWide=false
 function pairPool(){return visibleDishes().filter(d=>!man(d.id)&&(pairWide||pool(d)))}
+// 本餐已有的菜也参与搭配。先看菜类，再在符合条件的菜里按偏好随机。
+const leafy=['油麦菜','小青菜','鸡毛菜','空心菜','苋菜','菠菜','豌豆尖','杭白菜','生菜','油菜','上海青','茼蒿','菜心','青菜']
+function pairKind(d){
+ if(d.cat==='汤羹')return '汤'
+ if(d.cat==='主食')return '主食'
+ if(d.cat==='素菜'&&leafy.some(x=>d.name.includes(x)||d.items.includes(x)))return '叶菜'
+ if(d.cat==='素菜'||d.cat==='凉菜')return '配菜'
+ return '主菜'
+}
 function pairing(n=2,swap=false){
- const pool=pairPool()
- const count=Math.min(n,pool.length),old=new Set(swap?pairs.map(d=>d.id):[])
- const candidates=pool.map(d=>({d,score:-Math.log(1-Math.random())/chance(d.id),prev:old.has(d.id)}))
- candidates.sort((a,b)=>Number(a.prev)-Number(b.prev)||a.score-b.score)
- const list=candidates.map(r=>r.d)
- pairs=list.slice(0,count)
- if(count>=2&&pairs.every(d=>d.cat==='荤菜')){
-  const side=list.find(d=>['素菜','凉菜','汤羹'].includes(d.cat))
-  if(side&&(!old.has(side.id)||old.has(pairs[count-1].id)))pairs[count-1]=side
+ const pool=pairPool(),count=Math.min(n,pool.length)
+ const old=new Set(swap?pairs.map(d=>d.id):[])
+ const menu=db.draft.map(D),list=[]
+ const group=d=>pairKind(d)==='叶菜'?'配菜':pairKind(d)
+ const total=menu.length+count
+ while(list.length<count){
+  const selected=[...menu,...list],kinds=selected.map(pairKind),groups=selected.map(group)
+  const missing=(...roles)=>roles.filter(r=>!groups.includes(r))
+  const want=total>=3?missing('主菜','配菜','汤'):total===2?
+   (groups.includes('配菜')?['主菜','汤']:groups.length?['配菜']:['主菜','汤','配菜']):[]
+  const candidates=pool.filter(d=>!list.includes(d)).map(d=>{
+   const k=pairKind(d),role=group(d)
+   let cost=0
+   if(kinds.includes(k)&&['汤','叶菜','主食'].includes(k))cost+=100
+   if(want.length&&!want.includes(role))cost+=12
+   if(selected.some(a=>a.items[0]&&a.items[0]===d.items[0]))cost+=4
+   if(old.has(d.id))cost+=2
+   return {d,cost,luck:-Math.log(1-Math.random())/chance(d.id)}
+  })
+  candidates.sort((a,b)=>a.cost-b.cost||a.luck-b.luck)
+  list.push(candidates[0].d)
  }
- if(swap&&count<list.length&&pairs.every(d=>old.has(d.id))){
-  const next=list.find(d=>!old.has(d.id))
-  if(next)pairs[0]=next
+ if(swap&&count<pool.length&&list.every(d=>old.has(d.id))){
+  const extra=pool.filter(d=>!old.has(d.id))
+  const d=extra[Math.floor(Math.random()*extra.length)]
+  let at=list.findIndex(x=>pairKind(x)===pairKind(d))
+  if(at<0)at=list.findIndex(x=>group(x)===group(d))
+  if(at<0)at=list.length-1
+  list[at]=d
  }
+ pairs=list
  renderPairing(n)
 }
 function renderPairing(n){
@@ -1996,8 +2239,8 @@ async function offlineLabel(target){
  try{
   const reg=await navigator.serviceWorker.ready
   if(!target.isConnected||!reg.active||new URL(reg.active.scriptURL).href!==new URL('./sw.js',location.href).href)return
-  const cache=await caches.open('liu-cooker-r:'+new URL('./',location.href).pathname+':0.6')
-  if(await cache.match('./index.html'))target.textContent='刘大厨R v0.6 · 页面和内置菜图已缓存'
+  const cache=await caches.open('liu-cooker-r:'+new URL('./',location.href).pathname+':0.7')
+  if(target.isConnected&&await cache.match('./index.html')&&await cache.match('./dishes/g.webp'))target.textContent='刘大厨R v0.7 · 页面和内置菜图已缓存'
  }catch{}
 }
 function prepareOffline(){
@@ -2017,15 +2260,15 @@ async function backups(){
  const linkCount=new Set(db.dishes.map(d=>d.remote).filter(Boolean)).size
  panel('本机数据',`<div class="localInfo">
  <h3>${kitchenDB?'保存在当前浏览器':'临时模式 · 离开前请备份'}</h3>
- <p>${db.dishes.filter(d=>!d.deleted).length} 道菜谱　${db.meals.length} 次下厨</p>
+ <p>${visibleDishes().length} 道菜谱　${db.meals.length} 次下厨${db.dishes.some(d=>d.archived&&!d.deleted)?'　归档 '+db.dishes.filter(d=>d.archived&&!d.deleted).length+' 道':''}</p>
  <p>自选封面 ${photoSizes.size} 张　${sizeText(bytes)}</p>
  ${linkCount?`<p>GitHub 图片 ${linkCount} 张　仅保存链接</p>`:''}
  <small>${kitchenDB?'IndexedDB · ':''}同一张封面只算一次，内置菜图不计入</small>
- <small id="quotaText" hidden></small><small id="offlineState">刘大厨R v0.6</small></div>
+ <small id="quotaText" hidden></small><small id="offlineState">刘大厨R v0.7</small></div>
  <p class="muted">${kitchenDB?'换设备、更换网页地址或清理浏览器前，请先导出备份。':'此处无法使用浏览器数据库。未导出的内容会在刷新或关闭后丢失。'}</p><div class="vline"></div>`+
  btn('导出完整备份'+I('arrow'),'exportAll(this)','pickLine')+btn('从备份恢复'+I('arrow'),"document.getElementById('restore').click()",'pickLine')+
  (point?`<div id="pointInfo">${btn('回到上次恢复前'+I('history'),`rollbackImport(${point.stamp})`,'pickLine')}<div><small>${new Date(point.stamp).toLocaleString('zh-CN')}${point.bytes?' · 封面 '+sizeText(point.bytes):''}</small>${btn('移除还原点',`removePoint(${point.stamp})`,'text')}</div></div>`:'')+
- `<small>备份包含偏好、菜谱、菜单、下厨记录和相册封面。未提交的编辑草稿不在备份中。${linkCount?'GitHub 图片只备份链接。':''}兼容刘大厨R v0.2 至 v0.6 的备份。</small>`)
+ `<small>备份包含偏好、菜谱、菜单、下厨记录和相册封面。未提交的编辑草稿不在备份中。${linkCount?'GitHub 图片只备份链接。':''}兼容刘大厨R v0.2 至 v0.7 的备份。</small>`)
  offlineLabel($('#offlineState'))
  const target=$('#quotaText')
  try{
@@ -2093,14 +2336,14 @@ function parseDB(raw){
  if(!raw||!arr(raw.dishes)||(!raw.dishes.length&&raw.version!==4)||!arr(raw.groups)||raw.groups.length!==9||!arr(raw.meals)||!arr(raw.draft))fail()
  if(raw.version===undefined){
   const orig=raw.dishes.map((d,i)=>({...d,id:'p'+i,pic:i<=6?i:null,cat:d.cat==='家常菜'?'荤菜':d.cat,flav:original[i]?.flav||[],source:''}))
-  const next=original.slice(7).filter(d=>!orig.some(a=>a.name===d.name)).map(d=>({...d,id:uid()}))
+  const next=original.slice(7).filter(d=>!orig.some(a=>a.name===d.name)).map(d=>({...d,id:orig.some(o=>o.id===d.id)?uid():d.id}))
   next.forEach(d=>{for(const x of d.items)if(!raw.groups.some(g=>g[1].includes(x)))raw.groups[0][1].push(x)})
   raw={version:3,groups:raw.groups,dishes:orig.concat(next),draft:raw.draft.map(i=>orig[i].id),combos:[],meals:raw.meals.map(m=>({date:m.date,slot:m.slot,note:m.note,id:uid(),list:m.ids.map(i=>({id:orig[i].id,name:orig[i].name,note:m.byDish?.[i]||''}))}))}
  }
  if(![3,4].includes(raw.version)||!arr(raw.combos)||!raw.groups.every(g=>arr(g)&&text(g[0])&&strings(g[1])))fail()
  const ids=new Set()
  for(const d of raw.dishes){
-  if(!safeID(d.id)||ids.has(d.id)||![d.name,d.tip,d.mat,d.steps,d.cat,d.source??''].every(text)||!d.name.trim()||!strings(d.flav)||!strings(d.items)||![d.serv,d.time,d.pots].every(n=>Number.isInteger(n)&&n>=0)||!(d.pic===null||Number.isInteger(d.pic)&&d.pic>=0&&d.pic<10))fail()
+  if(!safeID(d.id)||ids.has(d.id)||![d.name,d.tip,d.mat,d.steps,d.cat,d.source??''].every(text)||!d.name.trim()||!strings(d.flav)||!strings(d.items)||![d.serv,d.time,d.pots].every(n=>Number.isInteger(n)&&n>=0)||!(d.pic===null||Number.isInteger(d.pic)&&d.pic>=0&&d.pic<layouts.length))fail()
   d.signature=d.signature===true;d.like=d.like===true
   d.deleted=d.deleted===true;d.archived=d.archived===true||d.deleted
   if(d.amounts!=null&&(!arr(d.amounts)||!d.amounts.every(x=>strings(x)&&x.length===2&&d.items.includes(x[0]))))fail()
@@ -2122,15 +2365,17 @@ function parseDB(raw){
  const items=new Set(raw.dishes.filter(d=>draft.includes(d.id)).flatMap(d=>d.items))
  const checked=(raw.checked||[]).filter(x=>items.has(x))
  raw.meals.sort((a,b)=>b.date.localeCompare(a.date)||slots.indexOf(b.slot)-slots.indexOf(a.slot))
- return {version:4,prefs:cleanPrefs(raw.prefs),groups:raw.groups,dishes:raw.dishes,draft,checked,meals:raw.meals,combos:raw.combos}
+ return bringInRecipes({version:4,edition:Number.isInteger(raw.edition)?raw.edition:0,prefs:cleanPrefs(raw.prefs),groups:raw.groups,dishes:raw.dishes,draft,checked,meals:raw.meals,combos:raw.combos})
 }
 $('#restore').onchange=async e=>{
  const f=e.target.files[0];e.target.value='';if(!f)return
  await tail
  let next,added
+ let legacy=false
  const at=revision,origin=dlg.open?pane.firstElementChild:null
  try{
   const raw=JSON.parse(await f.text()),photos=raw.version===4?raw.photos||[]:[]
+  legacy=!(raw.edition>=edition)
   delete raw.photos
   next=parseDB(raw)
   added=await unpackPhotos(photos,next)
@@ -2139,8 +2384,8 @@ $('#restore').onchange=async e=>{
  await tail
  if(revision!==at)return toast('当前记录已变动，请重新选择备份')
  const links=new Set(next.dishes.map(d=>d.remote).filter(Boolean))
- const note=links.size?'另有 '+links.size+' 个外部图片链接，查看时会访问 GitHub。':''
- if(!confirm('恢复后将替换当前浏览器里的资料。备份包含 '+next.dishes.filter(d=>!d.deleted).length+' 道菜谱、'+next.meals.length+' 次下厨和 '+added.size+' 张自选封面。'+note+(kitchenDB?'当前正式资料会成为新的还原点。':'当前为临时模式，无法撤销。')+'未提交的菜谱草稿会清空。确认恢复？'))return
+ const note=(legacy?'旧版备份将自动补入本版家常菜。':'')+(links.size?'另有 '+links.size+' 个外部图片链接，查看时会访问 GitHub。':'')
+ if(!confirm('恢复后将替换当前浏览器里的资料。恢复后共有 '+next.dishes.filter(d=>!d.deleted).length+' 道菜谱（含归档）、'+next.meals.length+' 次下厨和 '+added.size+' 张自选封面。'+note+(kitchenDB?'当前正式资料会成为新的还原点。':'当前为临时模式，无法撤销。')+'未提交的菜谱草稿会清空。确认恢复？'))return
  await replaceKitchen(next,added)
 }
 

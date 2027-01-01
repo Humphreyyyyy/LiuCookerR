@@ -1,9 +1,9 @@
 // 只接管当前项目的页面、主题图标和本站菜图，私人数据仍在 IndexedDB。
 const root=new URL(self.registration.scope)
 const prefix='liu-cooker-r:'+root.pathname+':'
-const version=prefix+'0.6'
+const version=prefix+'0.7'
 const index=new URL('index.html',root).href
-const core=[index,...['01','02','03','04','A','B'].map(id=>new URL('icons/'+id+'.png',root).href),...['a','b'].map(id=>new URL('dishes/'+id+'.webp',root).href)]
+const core=[index,...['01','02','03','04','A','B'].map(id=>new URL('icons/'+id+'.png',root).href),...['a','b','c','d','e','f','g'].map(id=>new URL('dishes/'+id+'.webp',root).href)]
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(version)
